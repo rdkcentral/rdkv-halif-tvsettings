@@ -1683,12 +1683,22 @@ tvError_t SetDynamicGamma(double tvGammaValue);
  */tvError_t GetDynamicGamma(double *tvGammaValue);
 
 /**
- * @brief Gets the supported DV modes and their count
+ * @brief Gets the supported Dolby modes and their count
  *
- * This function returns the supported Dolby Vision modes and their count
+ * This function returns the Dolby modes supported by the platform and their count.
  *
- * @param[out] dvModes[]       - List of available DV modes.
- *                             - Array of pointers to `tvDolbyMode_t` that will be populated with the supported DV modes.
+ * Dolby modes are defined in the `DolbyVisionMode` section of the PQ capability configuration file and are
+ * specific to the video format:
+ *  - DV format: ::tvDolbyMode_Dark, ::tvDolbyMode_Bright and ::tvDolbyMode_Game.
+ *  - HDR10 and HLG formats (Dolby VS12 platforms only): ::tvHDR10Mode_Dark, ::tvHDR10Mode_Bright, ::tvHDR10Mode_Game,
+ *    ::tvHLGMode_Dark, ::tvHLGMode_Bright and ::tvHLGMode_Game.
+ *
+ * For the DV format, products that expose Dark and Bright as picture modes (::PQ_MODE_DARK and ::PQ_MODE_BRIGHT)
+ * through SetTVPictureMode() and GetTVPictureMode() should use those APIs instead. ::tvDolbyMode_t is retained for
+ * backward compatibility and will be deprecated in favour of `tvPQModeIndex_t`.
+ *
+ * @param[out] dvModes[]       - List of available Dolby modes.
+ *                             - Array of pointers to `tvDolbyMode_t` that will be populated with the supported Dolby modes.
  *                             - The caller must allocate memory for the array of pointers (`tvDolbyMode_t *`) before
  *                               invoking this function.
  *                             - The size of the array should be equal to the `tvMode_Max` index of the
@@ -1710,13 +1720,28 @@ tvError_t SetDynamicGamma(double tvGammaValue);
 tvError_t GetTVSupportedDolbyVisionModes(tvDolbyMode_t *dvModes[],unsigned short *count);
 
 /**
- * @brief Sets dolby vision mode
+ * @brief Sets the Dolby mode
  *
- * This function updates the new dolby vision mode value to hardware. The change is applied for current primary video source selected,
- * video format played and picture mode selected and if successful will be saved in override picture profile database.
- * The saved dolby vision mode value should be applied automatically whenever the  current picture mode, current primary video format
+ * This function updates the new Dolby mode value to hardware. The change is applied for the current primary video source selected,
+ * video format played and picture mode selected and, if successful, is saved in the override picture profile database.
+ * The saved Dolby mode value should be applied automatically whenever the same picture mode, primary video format
+ * and primary video source are selected again.
  *
- * @param[in] dolbyMode              - Dolby vision mode to be set.  Valid values are member of ::tvDolbyMode_t
+ * Dolby modes are defined in the `DolbyVisionMode` section of the PQ capability configuration file and are
+ * specific to the video format:
+ *  - DV format: ::tvDolbyMode_Dark, ::tvDolbyMode_Bright and ::tvDolbyMode_Game.
+ *  - HDR10 and HLG formats (Dolby VS12 platforms only): ::tvHDR10Mode_Dark, ::tvHDR10Mode_Bright, ::tvHDR10Mode_Game,
+ *    ::tvHLGMode_Dark, ::tvHLGMode_Bright and ::tvHLGMode_Game.
+ *
+ * The Dolby mode must match the current video format. For example, ::tvHDR10Mode_Dark is valid only while HDR10
+ * content is played. A Dolby mode that does not match the current video format returns tvERROR_INVALID_PARAM.
+ *
+ * For the DV format, products that expose Dark and Bright as picture modes (::PQ_MODE_DARK and ::PQ_MODE_BRIGHT)
+ * through SetTVPictureMode() and GetTVPictureMode() should select Dark and Bright with SetTVPictureMode() instead
+ * of this API. ::tvDolbyMode_t is retained for backward compatibility and will be deprecated in favour of
+ * `tvPQModeIndex_t`.
+ *
+ * @param[in] dolbyMode              - Dolby mode to be set. Valid values are members of ::tvDolbyMode_t
  *
  * @return tvError_t
  *
@@ -1734,12 +1759,21 @@ tvError_t GetTVSupportedDolbyVisionModes(tvDolbyMode_t *dvModes[],unsigned short
 tvError_t SetTVDolbyVisionMode(tvDolbyMode_t dolbyMode);
 
 /**
- * @brief Gets the current current dolby vision mode
+ * @brief Gets the current Dolby mode
  *
- * This function gets the current Dolby vision mode value for the primary video source selected,
+ * This function gets the current Dolby mode value for the primary video source selected,
  * primary video format played and picture mode selected.
  *
- * @param[out] dolbyMode              - Current Dolby vision mode.  Valid values are member of ::tvDolbyMode_t
+ * Dolby modes are defined in the `DolbyVisionMode` section of the PQ capability configuration file and are
+ * specific to the video format:
+ *  - DV format: ::tvDolbyMode_Dark, ::tvDolbyMode_Bright and ::tvDolbyMode_Game.
+ *  - HDR10 and HLG formats (Dolby VS12 platforms only): ::tvHDR10Mode_Dark, ::tvHDR10Mode_Bright, ::tvHDR10Mode_Game,
+ *    ::tvHLGMode_Dark, ::tvHLGMode_Bright and ::tvHLGMode_Game.
+ *
+ * The returned Dolby mode corresponds to the current video format. For example, a `tvHLGMode_*` value is returned
+ * while HLG content is played.
+ *
+ * @param[out] dolbyMode              - Current Dolby mode. Valid values are members of ::tvDolbyMode_t
  *
  * @return tvError_t
  *
@@ -1757,19 +1791,27 @@ tvError_t GetTVDolbyVisionMode(tvDolbyMode_t *dolbyMode);
 
 
 /**
- * @brief Saves the dolby mode value
+ * @brief Saves the Dolby mode value
  *
- * This function saves the dolby mode value in picture profile database for the specific picture mode, primary video format type
- * and primary video source. The saved dolby mode value should be applied automatically whenever the
- * specified picture mode is selected, specified primary video format(if handled via Dolby core) is played
- * and specified primary video source is selected. There will be no change in current dolby mode value in Dolby Vision core.
+ * This function saves the Dolby mode value in the picture profile database for the specific picture mode, primary video format type
+ * and primary video source. The saved Dolby mode value should be applied automatically whenever the
+ * specified picture mode is selected, the specified primary video format (if handled by the Dolby core) is played
+ * and the specified primary video source is selected. The current Dolby mode value in the Dolby core is not changed.
+ *
+ * Dolby modes are defined in the `DolbyVisionMode` section of the PQ capability configuration file and are
+ * specific to the video format:
+ *  - DV format: ::tvDolbyMode_Dark, ::tvDolbyMode_Bright and ::tvDolbyMode_Game.
+ *  - HDR10 and HLG formats (Dolby VS12 platforms only): ::tvHDR10Mode_Dark, ::tvHDR10Mode_Bright, ::tvHDR10Mode_Game,
+ *    ::tvHLGMode_Dark, ::tvHLGMode_Bright and ::tvHLGMode_Game.
+ *
+ * The value must match videoFormatType. For example, ::tvHDR10Mode_Bright can be saved only for ::VIDEO_FORMAT_HDR10.
  * The source, format, and picture mode shall be validated against the supported video sources, video formats, and
  * picture modes specified in the PQ capability configuration file for the respective feature.
  *
  * @param[in] videoSrcType          - Source input value. Valid value will be a member of ::tvVideoSrcType_t
  * @param[in] pq_mode               - Picture mode index. Valid value will be a member of ::tvPQModeIndex_t
  * @param[in] videoFormatType       - Video format type value. Valid value will be a member of ::tvVideoFormatType_t
- * @param[in] value                 - Value of the dolby mode to be set. Valid value will be a member of ::tvDolbyMode_t
+ * @param[in] value                 - Dolby mode to be saved. Valid value will be a member of ::tvDolbyMode_t
  *
  * @return tvError_t
  *
@@ -1786,28 +1828,61 @@ tvError_t SaveTVDolbyVisionMode(tvVideoSrcType_t videoSrcType, int pq_mode,tvVid
 /**
  * @brief Gets the Dolby Vision mode capabilities.
  *
- * This function gets the Dolby Vision mode capabilities from the DolbyVisionMode
- * section of the pq_capabilities.json.
+ * This function gets the Dolby mode capabilities from the PQ capability configuration file
+ * (for example, pq_capabilities.json).
  *
- * If the product exposes `Dark` and `Bright` as picture modes through the
- * `SetTVPictureMode()` and `GetTVPictureMode()` APIs, the `DolbyVisionMode`
- * capability should not be used for the DV format.
+ * Dolby modes are defined in the `DolbyVisionMode` section of the PQ capability configuration file and are
+ * specific to the video format:
+ *  - DV format: ::tvDolbyMode_Dark, ::tvDolbyMode_Bright and ::tvDolbyMode_Game.
+ *  - HDR10 and HLG formats (Dolby VS12 platforms only): ::tvHDR10Mode_Dark, ::tvHDR10Mode_Bright, ::tvHDR10Mode_Game,
+ *    ::tvHLGMode_Dark, ::tvHLGMode_Bright and ::tvHLGMode_Game.
+ *
+ * The `DolbyVisionMode` section uses a nested structure: the `rangeInfo.options` list contains the supported Dolby
+ * mode names (for example, "Dark" and "Bright"), and the `context` object lists, for each picture mode, the
+ * video formats and the video sources for which Dolby modes can be configured. For example:
+ *
+ * @code
+ * "DolbyVisionMode": {
+ *     "platformSupport": true,
+ *     "rangeInfo": { "options": ["Dark", "Bright"] },
+ *     "context": {
+ *         "Standard": {
+ *             "HDR10": ["IP", "Tuner", "HDMI1", "HDMI2", "HDMI3", "HDMI4"],
+ *             "HLG":   ["IP", "Tuner", "HDMI1", "HDMI2", "HDMI3", "HDMI4"],
+ *             "DV":    ["IP", "HDMI1", "HDMI2", "HDMI3", "HDMI4"]
+ *         }
+ *     }
+ * }
+ * @endcode
+ *
+ * Each option name is mapped to the ::tvDolbyMode_t value for the video format of the context. For example,
+ * "Dark" maps to ::tvDolbyMode_Dark for the DV format, ::tvHDR10Mode_Dark for the HDR10 format and
+ * ::tvHLGMode_Dark for the HLG format.
+ *
+ * For the DV format, products that expose Dark and Bright as picture modes (::PQ_MODE_DARK and ::PQ_MODE_BRIGHT)
+ * through SetTVPictureMode() and GetTVPictureMode() should report them in the `PictureMode` capability section,
+ * and the `DolbyVisionMode` capability should not be used for the DV format. ::tvDolbyMode_t is retained for
+ * backward compatibility and will be deprecated in favour of `tvPQModeIndex_t`.
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure
- * that lists the configuration contexts supported by the platform.
+ * that lists the configuration contexts supported by the platform. Each context is a combination of
+ * picture mode, video format and video source taken from the `context` object of the capability section.
+ * SetTVDolbyVisionMode() and SaveTVDolbyVisionMode() return tvERROR_INVALID_PARAM for a combination that
+ * is not listed. If `num_contexts` is 0, Dolby modes are not context-specific and apply to all picture
+ * modes, HDR video formats and video sources listed in the `PictureMode` capability section.
  *
  * The capability data returned by this call, including `dolby_mode` and
  * `context_caps`, is allocated and owned by the HAL and remains valid for the
  * lifetime of the process. The caller may read this data but must not modify
  * or free it. No deallocation API is provided or required.
  *
- * If the platform does not support Dolby Vision modes, then
+ * If the platform does not support Dolby modes, then
  * tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
- * @param[out] dolby_mode     - Returns a pointer to an array of supported Dolby Vision modes.
+ * @param[out] dolby_mode     - Returns a pointer to an array of supported Dolby modes.
  *                             - Values will be members of ::tvDolbyMode_t.
  *                             - The returned array must not be freed by the caller.
- * @param[out] num_dolby_mode - The number of supported Dolby Vision modes.
+ * @param[out] num_dolby_mode - The number of supported Dolby modes.
  * @param[out] context_caps   - A capabilities structure listing the configuration contexts supported.
  *
  * @return tvError_t
