@@ -3956,26 +3956,28 @@ tvError_t GetMEMC(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq_mode, tvVide
 /**
  * @brief Gets the multi-point white balance capabilities supported by the platform.
  *
- * This function gets the MultiPointWB capabilities from the MultiPointWB section of the pq_capabilities.json.
+ * This function gets the MultiPointWB capabilities from the MultiPointWB section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of the PQ capability configuration file.
  *
- * The number of supported multi-point white balance (gamma) points used in the HAL is returned in `num_hal_matrix_points`.
+ * The number of supported multi-point white balance (gamma) points used in the HAL is returned
+ * in `multiPointMatrix->hal_gamma_matrix_points`.
  * The HAL must be given this number of points when a white balance gamma adjustment matrix is set.
  * All points in the HAL matrix are evenly spaced from 0.0 to 1.0.
  *
- * The min and max values for red, green and blue values for each point are returned in `rgb_min` and `rgb_max`.
- * This range is shared by the HAL gamma adjustment matrix and the UI gamma adjustment matrix.
+ * The min and max values for red, green and blue values for each point in the UI gamma adjustment matrix
+ * are returned in `multiPointMatrix->ui_gamma_rgb_min` and `multiPointMatrix->ui_gamma_rgb_max`.
  *
  * The UI gamma adjustment matrix may contain a different number of points to the HAL gamma adjustment matrix,
  * primarily to reduce the number of points that need adjustment during user calibration.
  * While it is typical for the HAL matrix to contain 256 or 1024 points, the UI matrix will typically have 11 or 20.
  * Where a UI matrix has a low count (<20) then the interval of each point may not be evenly spaced.
- * The `ui_matrix_positions` receives a pointer to an array of positions related to the UI gamma adjustment matrix.
+ * The `multiPointMatrix->ui_matrix_positions` receives a pointer to an array of positions related to the UI gamma adjustment matrix.
  *
- * The same capabilities apply to any multi-point white balance gamma matrix; any picture mode, color temperature, video source and video format.
+ * The same capabilities apply to any multi-point white balance gamma matrix; any picture mode,
+ * color temperature, video source and video format.
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure that lists the different
  * configuration contexts that this feature can be configured for.
@@ -3985,12 +3987,17 @@ tvError_t GetMEMC(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq_mode, tvVide
  *
  * If the platform does not support multi-point white balance, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
- * @param[out] multiPointMatrix      - Returns a pointer to an structure which contains values associated with MultiPoint WhiteBalance
- *                                   - The returned Pointer must not be freed by the caller.
+ * @param[out] multiPointMatrix      - Returns a pointer to a structure containing values associated with MultiPoint WhiteBalance.
+ *                                   - The returned pointer must not be freed by the caller.
  *                                   - Memory should be allocated in HAL function
-
- * @param[out] colorTemperature      - A pointer to an array of the supported colorTemperature components.
- * @param[out] color                 - A pointer to an array of the supported white balance color components.
+ * @param[out] colorTemperature      - Returns a pointer to an array of platform-supported color temperature components.
+ *                                   - Values will be members of ::tvColorTemp_t.
+ *                                   - The returned array must not be freed by the caller.
+ *                                   - Memory should be allocated in HAL function
+ * @param[out] color                 - Returns a pointer to an array of platform-supported white balance color components.
+ *                                   - Values will be members of ::tvWBColor_t.
+ *                                   - The returned array must not be freed by the caller.
+ *                                   - Memory should be allocated in HAL function
  * @param[out] num_colorTemperature  - The total number of supported MultiPoint white balance colorTemperature components.
  *                                   - Represents the number of elements in the 'colorTemperature' array.
  * @param[out] num_color             - The total number of supported MultiPoint white balance color components.
@@ -4007,7 +4014,7 @@ tvError_t GetMEMC(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq_mode, tvVide
  *
  * @pre TvInit() should be called before calling this API
  */
-tvError_t GetMultiPointWBCaps( tvMultiPointWB_t **multiPointMatrix, tvColorTemp_t **colorTemperature, tvWBColor_t **color, size_t* num_colorTemperature, size_t* num_color, tvContextCaps_t ** context_caps);
+tvError_t GetMultiPointWBCaps(tvMultiPointWB_t **multiPointMatrix, tvColorTemp_t **colorTemperature, tvWBColor_t **color, size_t* num_colorTemperature, size_t* num_color, tvContextCaps_t ** context_caps);
 
 /**
  * @brief Sets the multi-point white balance red, green and blue values for the whole matrix.
@@ -4076,38 +4083,6 @@ tvError_t SetMultiPointWBMatrix(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t p
 * @pre TvInit() should be called before calling this API
 */
 tvError_t GetMultiPointWBMatrix(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq_mode, tvVideoFormatType_t videoFormatType, tvColorTemp_t colorTemp, int * r, int * g, int * b);
-
-/**
- * @brief Gets the default MultiPoint WhiteBalance.
- *
- *  This function gets the default multi-point white balance values for the given videoSource,
- *  videoFormat,pictureMode and colorTemperature.
- *
- *
- *  Gain                            - Modifies the intensity of Red, Green, and Blue at the brighter level
- *  Offset                          - Modifies the intensity of Red, Green, and Blue at the darker level
- *
- * @param[in] videoSrcType          - Source input value.Valid value will be a member of ::tvVideoSrcType_t
- * @param[in] pictureMode           - Picture mode value to be saved.Valid values are as per values returned by
- *                                    ::pic_modes_t.value  parmeter from GetTVSupportedPictureModes API.
- * @param[in] videoFormatType       - Video format type value.Valid value will be a member of ::tvVideoFormatType_t
- * @param[in] colorTemperature      - ColorTemperature value. Valid value will be a member of ::tvColorTemp_t
- * @param[in] r                     - Array of red values.  Element values must be `rgb_min` <= r <= `rgb_max` as returned by GetMultiPointWBCaps().
- * @param[in] g                     - Array of green values.  Element values must be `rgb_min` <= g <= `rgb_max` as returned by GetMultiPointWBCaps().
- * @param[in] b                     - Array of blue values.  Element values must be `rgb_min` <= b <= `rgb_max` as returned by GetMultiPointWBCaps().
- *
- * @return tvError_t
- *
- * @retval tvERROR_NONE              - Success
- * @retval tvERROR_INVALID_PARAM     - Parameter is invalid
- * @retval tvERROR_INVALID_STATE     - Interface is not initialized
- * @retval tvERROR_GENERAL           - Underlying failures - SoC, memory, etc
- *
- * @pre TvInit() should be called before calling this API
- *
- * @see SetMultiPointWBMatrix()
- */
-tvError_t GetDefaultMultiPointWBMatrix(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq_mode, tvVideoFormatType_t videoFormatType, tvColorTemp_t colorTemp, int * r, int * g, int * b);
 
 /**
  * @brief Gets the Dolby Vision PQ Calibration setting capabilities supported by the platform.
