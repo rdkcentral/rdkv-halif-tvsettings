@@ -623,9 +623,13 @@ typedef enum
 /**
  * @brief Structure for DV Calibration Settings.
  *
- * This struct holds calibration settings including
- * maximum and minimum temperature settings (Tmax, Tmin), gamma correction (Tgamma),
- * and RGBW color coordinate values (Rx, Ry, Gx, Gy, Bx, By, Wx, Wy).
+ * Contains the target display characteristics used for DV calibration:
+ * - TPrimaries: Target display color primaries and white point.
+ *               (Rx, Ry, Gx, Gy, Bx, By, Wx, Wy).
+ * - Tgamma    : Target display gamma.
+ * - Tmin      : Target minimum luminance.
+ * - Tmax      : Target maximum luminance.
+ *
  */
 typedef struct {
     double Tmax, Tmin,

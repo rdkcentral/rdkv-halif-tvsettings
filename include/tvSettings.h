@@ -347,11 +347,11 @@ tvError_t GetCurrentVideoSource(tvVideoSrcType_t *currentSource);
 /**
  * @brief Gets the Backlight capabilities.
  *
- * This function gets the Backlight capabilities from the Backlight section of the pq_capabilities.json.
+ * This function gets the Backlight capabilities from the Backlight section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure that lists the different
  * configuration contexts that this feature can be configured for.
@@ -367,11 +367,11 @@ tvError_t GetCurrentVideoSource(tvVideoSrcType_t *currentSource);
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -661,11 +661,11 @@ tvError_t GetTVDimmingMode(char *dimmingMode);
  * @brief Gets the DimmingMode capabilities.
  *
  *
- * This function gets the DimmingMode capabilities from the DimmingMode section of the pq_capabilities.json.
+ * This function gets the DimmingMode capabilities from the DimmingMode section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure that lists the different
  * configuration contexts that this feature can be configured for.
@@ -675,23 +675,22 @@ tvError_t GetTVDimmingMode(char *dimmingMode);
  *
  * If the platform does not support TVDimmingMode, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
- * @param[out] dimming_mode  - Returns a pointer to an array of platform-supported dimming modes.
- *                           - Values will be members of ::tvDimmingMode_t.
- *                           - The returned array must not be freed by the caller.
- *                           - Memory should be allocated in HAL function
+ * @param[out] dimming_mode     - Returns a pointer to an array of platform-supported dimming modes.
+ *                              - Values will be members of ::tvDimmingMode_t.
+ *                              - The returned array must not be freed by the caller.
+ *                              - Memory should be allocated in HAL function
  * @param[out] num_dimming_mode - The number of supported dimming modes.
  *                              - Represents the total elements in the `dimming_mode` array.
  *                              - Returns the length of the array pointed to by `dimming_mode`.
- *
- * @param[out] context_caps - A capabilities structure listing the configuration contexts supported.
+ * @param[out] context_caps     - A capabilities structure listing the configuration contexts supported.
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -772,11 +771,11 @@ tvError_t SaveLocalDimmingLevel(tvVideoSrcType_t videoSrcType, int pq_mode,tvVid
 /**
  * @brief Gets the Brightness capabilities.
  *
- * This function gets the Brightness capabilities from the Brightness section of the pq_capabilities.json.
+ * This function gets the Brightness capabilities from the Brightness section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure that lists the different
  * configuration contexts that this feature can be configured for.
@@ -792,11 +791,11 @@ tvError_t SaveLocalDimmingLevel(tvVideoSrcType_t videoSrcType, int pq_mode,tvVid
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -875,11 +874,11 @@ tvError_t SaveBrightness(tvVideoSrcType_t videoSrcType, int pq_mode,tvVideoForma
 /**
  * @brief Gets the Contrast capabilities.
  *
- * This function gets the Contrast capabilities from the Contrast section of the pq_capabilities.json.
+ * This function gets the Contrast capabilities from the Contrast section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure that lists the different
  * configuration contexts that this feature can be configured for.
@@ -895,11 +894,11 @@ tvError_t SaveBrightness(tvVideoSrcType_t videoSrcType, int pq_mode,tvVideoForma
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -999,11 +998,11 @@ tvError_t SetSharpness(int sharpness);
 /**
  * @brief Gets the Sharpness capabilities.
  *
- * This function gets the Sharpness capabilities from the Sharpness section of the pq_capabilities.json.
+ * This function gets the Sharpness capabilities from the Sharpness section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure that lists the different
  * configuration contexts that this feature can be configured for.
@@ -1019,11 +1018,11 @@ tvError_t SetSharpness(int sharpness);
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -1122,11 +1121,11 @@ tvError_t GetSaturation(int *saturation);
 /**
  * @brief Gets the Saturation capabilities.
  *
- * This function gets the Saturation capabilities from the Saturation section of the pq_capabilities.json.
+ * This function gets the Saturation capabilities from the Saturation section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure that lists the different
  * configuration contexts that this feature can be configured for.
@@ -1137,16 +1136,16 @@ tvError_t GetSaturation(int *saturation);
  * If the platform does not support saturation, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
  * @param[out] max_saturation - The maximum allowable saturation level.
- *                          - The minimum value will be 0.
- * @param[out] context_caps - A capabilities structure listing the configuration contexts supported.
+ *                            - The minimum value will be 0.
+ * @param[out] context_caps   - A capabilities structure listing the configuration contexts supported.
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -1203,11 +1202,11 @@ tvError_t SetHue(int hue);
 /**
  * @brief Gets the Hue capabilities.
  *
- * This function gets the Hue capabilities from the Hue section of the pq_capabilities.json.
+ * This function gets the Hue capabilities from the Hue section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure that lists the different
  * configuration contexts that this feature can be configured for.
@@ -1223,11 +1222,11 @@ tvError_t SetHue(int hue);
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -1327,11 +1326,11 @@ tvError_t GetColorTemperature(tvColorTemp_t *colorTemp);
 /**
  * @brief Gets the ColorTemperature capabilities.
  *
- * This function gets the ColorTemperature capabilities from the ColorTemperature section of the pq_capabilities.json.
+ * This function gets the ColorTemperature capabilities from the ColorTemperature section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure that lists the different
  * configuration contexts that this feature can be configured for.
@@ -1340,22 +1339,21 @@ tvError_t GetColorTemperature(tvColorTemp_t *colorTemp);
  *
  * If the platform does not support colorTemperature, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
- * @param[out] color_temp   - Returns a pointer to an array of platform-supported color temperature modes.
- *                          - Values will be members of ::tvColorTemp_t.
- *                          - The returned array must not be freed by the caller.
- *                          - Memory should be allocated in HAL function
+ * @param[out] color_temp     - Returns a pointer to an array of platform-supported color temperature modes.
+ *                            - Values will be members of ::tvColorTemp_t.
+ *                            - The returned array must not be freed by the caller.
+ *                            - Memory should be allocated in HAL function
  * @param[out] num_color_temp - The total number of supported color temperature modes.
  *                            - Represents the number of elements in the `color_temp` array.
- *
- * @param[out] context_caps - A capabilities structure listing the configuration contexts supported.
+ * @param[out] context_caps   - A capabilities structure listing the configuration contexts supported.
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -1459,11 +1457,11 @@ tvError_t SaveAspectRatio(tvVideoSrcType_t videoSrcType, int pq_mode,tvVideoForm
 /**
  * @brief Gets the AspectRatio capabilities.
  *
- * This function gets the AspectRatio capabilities from the AspectRatio section of the pq_capabilities.json.
+ * This function gets the AspectRatio capabilities from the AspectRatio section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure that lists the different
  * configuration contexts that this feature can be configured for.
@@ -1473,22 +1471,21 @@ tvError_t SaveAspectRatio(tvVideoSrcType_t videoSrcType, int pq_mode,tvVideoForm
  *
  * If the platform does not support AspectRatio, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
- * @param[out] aspect_ratio  - Returns a pointer to an array of platform-supported aspect ratio modes.
- *                           - Values will be members of ::tvDisplayMode_t.
- *                           - The returned array must not be freed by the caller.
- *                           - Memory should be allocated in HAL function
+ * @param[out] aspect_ratio     - Returns a pointer to an array of platform-supported aspect ratio modes.
+ *                              - Values will be members of ::tvDisplayMode_t.
+ *                              - The returned array must not be freed by the caller.
+ *                              - Memory should be allocated in HAL function
  * @param[out] num_aspect_ratio - The total number of supported aspect ratio modes.
  *                              - Represents the number of elements in the `aspect_ratio` array.
- *
- * @param[out] context_caps - A capabilities structure listing the configuration contexts supported.
+ * @param[out] context_caps     - A capabilities structure listing the configuration contexts supported.
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -1562,11 +1559,11 @@ tvError_t GetLowLatencyState(int *lowlatencystate);
 /**
  * @brief Gets the LowLatencyState capabilities.
  *
- * This function gets the LowLatencyState capabilities from the LowLatencyState section of the pq_capabilities.json.
+ * This function gets the LowLatencyState capabilities from the LowLatencyState section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure that lists the different
  * configuration contexts that this feature can be configured for.
@@ -1582,11 +1579,11 @@ tvError_t GetLowLatencyState(int *lowlatencystate);
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -1667,7 +1664,7 @@ tvError_t SetDynamicGamma(double tvGammaValue);
  *
  * This function gets the current global dynamic gamma value.
  *
- * @param[in] tvGammaValue  - The current dynamic Gamma value to be returned. Valid values are 1.80 till 2.60
+ * @param[out] tvGammaValue  - The current dynamic Gamma value to be returned. Valid values are 1.80 till 2.60
  *
  * @return tvError_t
  *
@@ -1721,7 +1718,6 @@ tvError_t GetTVSupportedDolbyVisionModes(tvDolbyMode_t *dvModes[],unsigned short
  * @return tvError_t
  *
  * @retval tvERROR_NONE                      - Success
- *
  * @retval tvERROR_INVALID_PARAM             - Input parameter is invalid
  * @retval tvERROR_INVALID_STATE             - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED   - Operation is not supported
@@ -1787,7 +1783,7 @@ tvError_t SaveTVDolbyVisionMode(tvVideoSrcType_t videoSrcType, int pq_mode,tvVid
  * @brief Gets the Dolby Vision mode capabilities.
  *
  * This function gets the Dolby Vision mode capabilities from the DolbyVisionMode
- * section of the pq_capabilities.json.
+ * section of the PQ capability configuration file.
  *
  * If the product exposes `Dark` and `Bright` as picture modes through the
  * `SetTVPictureMode()` and `GetTVPictureMode()` APIs, the `DolbyVisionMode`
@@ -1805,18 +1801,19 @@ tvError_t SaveTVDolbyVisionMode(tvVideoSrcType_t videoSrcType, int pq_mode,tvVid
  * tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
  * @param[out] dolby_mode     - Returns a pointer to an array of supported Dolby Vision modes.
- *                             - Values will be members of ::tvDolbyMode_t.
- *                             - The returned array must not be freed by the caller.
+ *                            - Values will be members of ::tvDolbyMode_t.
+ *                            - The returned array must not be freed by the caller.
+ *                            - Memory should be allocated in HAL function
  * @param[out] num_dolby_mode - The number of supported Dolby Vision modes.
  * @param[out] context_caps   - A capabilities structure listing the configuration contexts supported.
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -1853,7 +1850,7 @@ tvError_t GetTVSupportedPictureModes(pic_modes_t *pictureModes[],unsigned short 
  * This function will get the current selected picture mode for current pirmary video source and primary video format.
  *
  * @param[out] pictureMode         - Current picture mode. Valid values are as per values
- *                                   returned by ::pic_modes_t.name  parmaeter from GetTVSupportedPictureModes API.
+ *                                   returned by ::pic_modes_t.name  parameter from GetTVSupportedPictureModes API.
  *                                   The size of string will be PIC_MODE_NAME_MAX.
  *
  * @return tvError_t
@@ -1878,8 +1875,8 @@ tvError_t GetTVPictureMode(char *pictureMode);
  * picture mode and all the associated picture properties will be reloaded again when the current video source and current
  * primary video format are selected in future.
  *
- * @param[in] pictureMode           - Picture mode to be set.Valid values are as per values
- *                                    returned by ::pic_modes_t.name  parmaeter from GetTVSupportedPictureModes API.
+ * @param[in] pictureMode           - Picture mode to be set. Valid values are as per values
+ *                                    returned by ::pic_modes_t.name  parameter from GetTVSupportedPictureModes API.
  *                                    The size of string will be PIC_MODE_NAME_MAX.
  *
  * @return tvError_t
@@ -1894,7 +1891,6 @@ tvError_t GetTVPictureMode(char *pictureMode);
  * @see GetTVPictureMode()
  */
 tvError_t SetTVPictureMode(const char * pictureMode);
-
 
 /**
  * @brief Saves picture mode.
@@ -1926,7 +1922,7 @@ tvError_t SaveSourcePictureMode(tvVideoSrcType_t videoSrcType, tvVideoFormatType
 /**
  * @brief Gets the PictureMode capabilities.
  *
- * This function gets the PictureMode capabilities from the PictureMode section of the pq_capabilities.json.
+ * This function gets the PictureMode capabilities from the PictureMode section of the PQ capability configuration file.
  *
  * For this feature num_context must be greater than zero. The context structure must be populated with 
  * the supported PictureMode, VideoSource, and VideoFormat specific to the platform.
@@ -1943,17 +1939,17 @@ tvError_t SaveSourcePictureMode(tvVideoSrcType_t videoSrcType, tvVideoFormatType
  *                           - Values will be members of ::tvPQModeIndex_t.
  *                           - The returned array must not be freed by the caller.
  *                           - Memory should be allocated in HAL function
- * @param[out] num_pic_modes  - The number of supported picture modes.
- *                             - Represents the total elements in `mode`.
+ * @param[out] num_pic_modes - The number of supported picture modes.
+ *                           - Represents the total elements in `mode`.
  * @param[out] context_caps  - A capabilities structure listing the configuration contexts supported.
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -2008,7 +2004,7 @@ tvError_t SetColorTemp_Rgain_onSource(tvColorTemp_t colorTemp, int rgain,tvColor
  *
  * @pre TvInit() should be called before calling this API
  */
-tvError_t GetColorTemp_Rgain_onSource(tvColorTemp_t colorTemp, int* rgain,tvColorTempSourceOffset_t sourceId);
+tvError_t GetColorTemp_Rgain_onSource(tvColorTemp_t colorTemp, int* rgain, tvColorTempSourceOffset_t sourceId);
 
 /**
  * @brief Sets or saves the ggain value
@@ -2039,7 +2035,7 @@ tvError_t GetColorTemp_Rgain_onSource(tvColorTemp_t colorTemp, int* rgain,tvColo
  *
  * @pre TvInit() should be called before calling this API
  */
-tvError_t SetColorTemp_Ggain_onSource(tvColorTemp_t colorTemp, int ggain,tvColorTempSourceOffset_t sourceId, int saveOnly);
+tvError_t SetColorTemp_Ggain_onSource(tvColorTemp_t colorTemp, int ggain, tvColorTempSourceOffset_t sourceId, int saveOnly);
 
 /**
  * @brief Gets the current ggain value for a specfic color temperature and source
@@ -2059,7 +2055,7 @@ tvError_t SetColorTemp_Ggain_onSource(tvColorTemp_t colorTemp, int ggain,tvColor
  *
  * @pre TvInit() should be called before calling this API
  */
-tvError_t GetColorTemp_Ggain_onSource(tvColorTemp_t colorTemp, int* ggain,tvColorTempSourceOffset_t sourceId);
+tvError_t GetColorTemp_Ggain_onSource(tvColorTemp_t colorTemp, int* ggain, tvColorTempSourceOffset_t sourceId);
 
 /**
  * @brief Sets or saves the bgain value
@@ -2090,7 +2086,7 @@ tvError_t GetColorTemp_Ggain_onSource(tvColorTemp_t colorTemp, int* ggain,tvColo
  *
  * @pre TvInit() should be called before calling this API
  */
-tvError_t SetColorTemp_Bgain_onSource(tvColorTemp_t colorTemp, int bgain,tvColorTempSourceOffset_t sourceId, int saveOnly);
+tvError_t SetColorTemp_Bgain_onSource(tvColorTemp_t colorTemp, int bgain, tvColorTempSourceOffset_t sourceId, int saveOnly);
 
 /**
  * @brief Gets the current bgain value for a specfic color temperature and source
@@ -2110,7 +2106,7 @@ tvError_t SetColorTemp_Bgain_onSource(tvColorTemp_t colorTemp, int bgain,tvColor
  *
  * @pre TvInit() should be called before calling this API
  */
-tvError_t GetColorTemp_Bgain_onSource(tvColorTemp_t colorTemp, int* bgain,tvColorTempSourceOffset_t sourceId);
+tvError_t GetColorTemp_Bgain_onSource(tvColorTemp_t colorTemp, int* bgain, tvColorTempSourceOffset_t sourceId);
 
 /**
  * @brief Sets or saves the rpostoffset value
@@ -2141,7 +2137,7 @@ tvError_t GetColorTemp_Bgain_onSource(tvColorTemp_t colorTemp, int* bgain,tvColo
  *
  * @pre TvInit() should be called before calling this API
  */
-tvError_t SetColorTemp_R_post_offset_onSource(tvColorTemp_t colorTemp, int rpostoffset,tvColorTempSourceOffset_t sourceId, int saveOnly);
+tvError_t SetColorTemp_R_post_offset_onSource(tvColorTemp_t colorTemp, int rpostoffset, tvColorTempSourceOffset_t sourceId, int saveOnly);
 
 /**
  * @brief Gets the current rpostoffset value
@@ -2160,7 +2156,7 @@ tvError_t SetColorTemp_R_post_offset_onSource(tvColorTemp_t colorTemp, int rpost
  *
  * @pre TvInit() should be called before calling this API
  */
-tvError_t GetColorTemp_R_post_offset_onSource(tvColorTemp_t colorTemp, int* rpostoffset,tvColorTempSourceOffset_t sourceId);
+tvError_t GetColorTemp_R_post_offset_onSource(tvColorTemp_t colorTemp, int* rpostoffset, tvColorTempSourceOffset_t sourceId);
 
 /**
  * @brief Sets or saves the gpostoffset value
@@ -2190,7 +2186,7 @@ tvError_t GetColorTemp_R_post_offset_onSource(tvColorTemp_t colorTemp, int* rpos
  *
  * @pre TvInit() should be called before calling this API
  */
-tvError_t SetColorTemp_G_post_offset_onSource(tvColorTemp_t colorTemp, int gpostoffset,tvColorTempSourceOffset_t sourceId, int saveOnly);
+tvError_t SetColorTemp_G_post_offset_onSource(tvColorTemp_t colorTemp, int gpostoffset, tvColorTempSourceOffset_t sourceId, int saveOnly);
 
 /**
  * @brief Gets the current gpostoffset value for a specfic color temperature and source
@@ -2210,7 +2206,7 @@ tvError_t SetColorTemp_G_post_offset_onSource(tvColorTemp_t colorTemp, int gpost
  *
  * @pre TvInit() should be called before calling this API
  */
-tvError_t GetColorTemp_G_post_offset_onSource(tvColorTemp_t colorTemp, int* gpostoffset,tvColorTempSourceOffset_t sourceId);
+tvError_t GetColorTemp_G_post_offset_onSource(tvColorTemp_t colorTemp, int* gpostoffset, tvColorTempSourceOffset_t sourceId);
 
 /**
  * @brief Sets or saves the bpostoffset value
@@ -2240,7 +2236,7 @@ tvError_t GetColorTemp_G_post_offset_onSource(tvColorTemp_t colorTemp, int* gpos
  *
  * @pre TvInit() should be called before calling this API
  */
-tvError_t SetColorTemp_B_post_offset_onSource(tvColorTemp_t colorTemp, int bpostoffset,tvColorTempSourceOffset_t sourceId, int saveOnly);
+tvError_t SetColorTemp_B_post_offset_onSource(tvColorTemp_t colorTemp, int bpostoffset, tvColorTempSourceOffset_t sourceId, int saveOnly);
 
 /**
  * @brief Gets the current bpostoffset value for a specfic color temperature and source
@@ -2259,7 +2255,7 @@ tvError_t SetColorTemp_B_post_offset_onSource(tvColorTemp_t colorTemp, int bpost
  *
  * @pre TvInit() should be called before calling this API
  */
-tvError_t GetColorTemp_B_post_offset_onSource(tvColorTemp_t colorTemp, int* bpostoffset,tvColorTempSourceOffset_t sourceId);
+tvError_t GetColorTemp_B_post_offset_onSource(tvColorTemp_t colorTemp, int* bpostoffset, tvColorTempSourceOffset_t sourceId);
 
 /**
  * @brief Enables / disables the WB mode
@@ -2349,9 +2345,9 @@ tvError_t GetDefaultGammaTable(tvColorTemp_t colortemp, unsigned short *pData_R,
  *
  * This function gets the current gamma calibrated values(0 - 65535) for the primary colors for a current color temperature.
  *
- * @param[out] pData_R        - Array of gamma red values. Valid range is (0 - 1023)
- * @param[out] pData_G        - Array of gamma green values. Valid range is (0 - 1023)
- * @param[out] pData_B        - Array of gamma blue values. Valid range is (0 - 1023)
+ * @param[out] pData_R       - Array of gamma red values. Valid range is (0 - 1023)
+ * @param[out] pData_G       - Array of gamma green values. Valid range is (0 - 1023)
+ * @param[out] pData_B       - Array of gamma blue values. Valid range is (0 - 1023)
  * @param[in] size           - Common size of each array. Valid range is (0 - 256)
  *
  * @return tvError_t
@@ -2373,10 +2369,10 @@ tvError_t GetGammaTable(unsigned short *pData_R, unsigned short *pData_G, unsign
  * as a result of picture mode change or primary video source change or primary vidoe format change.
  *
  * @param[in] colortemp       - Color temperature. Valid value will be member of ::tvColorTemp_t
- * @param[out] pData_R        - Array of gamma red values. Valid range is (0 - 1023)
- * @param[out] pData_G        - Array of gamma green values. Valid range is (0 - 1023)
- * @param[out] pData_B        - Array of gamma blue values. Valid range is (0 - 1023)
- * @param[out] size           - Common size of each array. Valid range is (0 - 256)
+ * @param[in] pData_R        - Array of gamma red values. Valid range is (0 - 1023)
+ * @param[in] pData_G        - Array of gamma green values. Valid range is (0 - 1023)
+ * @param[in] pData_B        - Array of gamma blue values. Valid range is (0 - 1023)
+ * @param[in] size           - Common size of each array. Valid range is (0 - 256)
  *
  * @return tvError_t
  *
@@ -2400,11 +2396,11 @@ tvError_t SaveGammaTable(tvColorTemp_t colortemp, unsigned short *pData_R, unsig
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE             - Success
- * @retval tvERROR_INVALID_PARAM    - Input parameter is invalid
- * @retval tvERROR_INVALID_STATE    - Interface is not initialized
+ * @retval tvERROR_NONE                      - Success
+ * @retval tvERROR_INVALID_PARAM             - Input parameter is invalid
+ * @retval tvERROR_INVALID_STATE             - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED   - Operation is not supported
- * @retval tvERROR_GENERAL          - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                   - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -2419,16 +2415,15 @@ tvError_t SetDvTmaxValue(int value);
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE             - Success
- * @retval tvERROR_INVALID_PARAM    - Parameter is invalid
- * @retval tvERROR_INVALID_STATE    - Interface is not initialized
+ * @retval tvERROR_NONE                      - Success
+ * @retval tvERROR_INVALID_PARAM             - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE             - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED   - Operation is not supported
- * @retval tvERROR_GENERAL          - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                   - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
  tvError_t GetDvTmaxValue(int *value);
-
 
 /**
  * @brief Saves the Dolby vision TMAX paramaeter
@@ -2581,7 +2576,7 @@ tvError_t GetCurrentComponentHue(tvDataComponentColor_t blHueColor, int *hue);
  * current picture mode, current primary video format and current video source are again selected in future.
  *
  * @param[in] blLumaColor            - Component color. Valid value will be a member of ::tvDataComponentColor_t
- * @param[in] Luma                    - Luma value to be set. Valid range is (0 - 30)
+ * @param[in] Luma                   - Luma value to be set. Valid range is (0 - 30)
  *
  * @return tvError_t
  *
@@ -2604,7 +2599,7 @@ tvError_t SetCurrentComponentLuma(tvDataComponentColor_t blLumaColor, int Luma);
  * primary video format played and picture mode selected.
  *
  * @param[in] blLumaColor          - Component color. Valid value will be a member of ::tvDataComponentColor_t
- * @param[out] Luma                 - Luma value of the color. Valid range is (0 - 30)
+ * @param[out] Luma                - Luma value of the color. Valid range is (0 - 30)
  *
  * @return tvError_t
  *
@@ -2741,7 +2736,7 @@ tvError_t GetCMSState(bool *enableCMSState);
  *
  * @param[in] videoSrcType       - Source input value. Valid value will be a member of ::tvVideoSrcType_t
  * @param[in] videoFormatType    - Video format type value. Valid value will be a member of ::tvVideoFormatType_t
- * @param[out] pqMode           - Default picture mode index for the given source and format.
+ * @param[out] pqMode            - Default picture mode index for the given source and format.
  *                                 Valid value will be a member of ::tvPQModeIndex_t
  *
  * @return tvError_t
@@ -2765,7 +2760,7 @@ tvError_t GetDefaultPQMode(tvVideoSrcType_t videoSrcType,tvVideoFormatType_t vid
  * @param[in] pqIndex               - Picture mode index value. Valid values will be a member of ::tvPQModeIndex_t
  * @param[in] videoSrcType          - Source input value. Valid value will be a member of ::tvVideoSrcType_t
  * @param[in] videoFormatType       - Video format type value. Valid value will be a member of ::tvVideoFormatType_t
- * @param[in] pqParamIndex          - The PQ parmaeter enum for which the default value is expected. Valid value will be a member of  ::tvPQParameterIndex_t
+ * @param[in] pqParamIndex          - The PQ parmaeter enum for which the default value is expected. Valid value will be a member of ::tvPQParameterIndex_t
  * @param[out] value                - The override value returned for the requested PQ setting parameter in pqParamIndex.
  *
  * @return tvError_t
@@ -2845,12 +2840,13 @@ tvError_t SetGammaPattern(int is_10_bit, int R_Value, int G_Value, int B_Value);
  * @param[out] x                   - X coordinate value is as defined by CIE 1931 color space chromaticity coordinates. The range is 0 to 1.0.
  * @param[out] y                   - Y coordinate value is as defined by CIE 1931 color space chromaticity coordinates. The range is 0 to 1.0.
  *
-* @return tvError_t
+ * @return tvError_t
  *
  * @retval tvERROR_NONE             - Success
  * @retval tvERROR_INVALID_PARAM    - Input parameter is invalid
  * @retval tvERROR_INVALID_STATE    - Interface is not initialized
  * @retval tvERROR_GENERAL          - Underlying failures - SoC, memory, etc
+ * 
  * @pre TvInit() should be called before calling this API
  */
 
@@ -2946,7 +2942,7 @@ tvError_t SetGrayPattern(int YUVValue);
  *
  * This function gets the current gray pattern level
  *
- * @param[out] YUVValue              - Gray level of input pattern. Valid range is (0 - 255)
+ * @param[out] YUVValue             - Gray level of input pattern. Valid range is (0 - 255)
  *
  * @return tvError_t
  *
@@ -2986,7 +2982,7 @@ tvError_t GetOpenCircuitStatus(int *status);
  *
  * @param[in] mode                 - Valid values are true and false. @n
  *                                     true when pixel compensation block needs to be enabled @n
- *                                      false when pixel compensation block needs to be disabled.
+ *                                     false when pixel compensation block needs to be disabled.
  *
  * @return tvError_t
  *
@@ -3006,7 +3002,7 @@ tvError_t EnableLDIMPixelCompensation(bool mode);
  *
  * @param[in] mode                 - Valid values are true and false. @n
  *                                     true when local dimming module needs to be enabled @n
- *                                      false when local dimming module needs to be disabled.
+ *                                     false when local dimming module needs to be disabled.
  *
  * @return tvError_t
  *
@@ -3066,7 +3062,7 @@ tvError_t EnableLDIM(bool mode);
  *
  * @param[in] mode                 - Valid values are true and false. @n
  *                                     true when  white balance module needs to be enabled @n
- *                                      false when  white balance module needs to be disabled.
+ *                                     false when  white balance module needs to be disabled.
  *
  * @return tvError_t
  *
@@ -3085,7 +3081,7 @@ tvError_t EnableWhiteBalance(bool mode);
  *
  * @param[in] mode                 - Valid values are true and false. @n
  *                                     true when dynamic contrast module needs to be enabled @n
- *                                      false when dynamic contrast needs to be disabled.
+ *                                     false when dynamic contrast needs to be disabled.
  *
  * @return tvError_t
  *
@@ -3104,7 +3100,7 @@ tvError_t EnableDynamicContrast(bool mode);
  *
  * @param[in] mode                 - Valid values are true and false. @n
  *                                     true when local contrast module needs to be enabled @n
- *                                      false when local contrast needs to be disabled.
+ *                                     false when local contrast needs to be disabled.
  *
  * @return tvError_t
  *
@@ -3123,21 +3119,22 @@ tvError_t EnableLocalContrast(bool mode);
  * is triggered. It detects short circuits between zones. On completion, it
  * returns a list of zones where a short circuit was detected.
  *
- * @param[out] shortcircuit_zone_list  Pre-allocated array indicating short circuit status for each zone.
+ * @param[out] shortcircuit_zone_list  - Pre-allocated array indicating short circuit status for each zone.
  *                                        0 - No short circuit detected.
  *                                        1 - Short circuit detected.
- * @param[in]  size                    Size of the shortcircuit_zone_list array.
+ * @param[in]  size                    - Size of the shortcircuit_zone_list array.
  *                                        The size is platform/hardware specific.
- * @param[out] status                  Short circuit detection status.
+ * @param[out] status                  - Short circuit detection status.
  *                                        0 - Success, no short circuit detected.
  *                                        1 - Failure, at least one short circuit detected.
  *
  * @return tvError_t
- * @retval tvERROR_NONE                    Short circuit detection completed successfully.
- * @retval tvERROR_INVALID_PARAM           Invalid input parameter.
- * @retval tvERROR_INVALID_STATE           Detection logic failed to execute.
- * @retval tvERROR_GENERAL                 Underlying failures (SoC, memory, etc.).
- * @retval tvERROR_OPERATION_NOT_SUPPORTED Operation is not supported on this platform.
+ *
+ * @retval tvERROR_NONE                    - Short circuit detection completed successfully.
+ * @retval tvERROR_INVALID_PARAM           - Invalid input parameter.
+ * @retval tvERROR_INVALID_STATE           - Detection logic failed to execute.
+ * @retval tvERROR_GENERAL                 - Underlying failures (SoC, memory, etc.).
+ * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported on this platform.
  *
  * @see GetNumberOfDimmingZones()
  *
@@ -3151,15 +3148,16 @@ tvError_t GetLdimZoneShortCircuitStatus(unsigned char* shortcircuit_zone_list, u
  * On calling GetNumberOfDimmingZones, the API retrieves the number of dimming zones
  * available for the current platform.
  *
- * @param[out] number_of_dimming_zones  Pointer to an unsigned integer where the number of dimming zones
- *                                      will be stored. This is a platform-specific value.
+ * @param[out] number_of_dimming_zones  - Pointer to an unsigned integer where the number of dimming zones
+ *                                        will be stored. This is a platform-specific value.
  *
  * @return tvError_t
- * @retval tvERROR_NONE                    The number of dimming zones was retrieved successfully.
- * @retval tvERROR_INVALID_PARAM           Invalid input parameter (e.g., number_of_dimming_zones is NULL).
- * @retval tvERROR_INVALID_STATE           The system is not in a state where dimming zones can be queried.
- * @retval tvERROR_GENERAL                 Underlying failures (e.g., hardware issues, memory errors).
- * @retval tvERROR_OPERATION_NOT_SUPPORTED The platform does not support dimming zones.
+ *
+ * @retval tvERROR_NONE                    - The number of dimming zones was retrieved successfully.
+ * @retval tvERROR_INVALID_PARAM           - Invalid input parameter (e.g., number_of_dimming_zones is NULL).
+ * @retval tvERROR_INVALID_STATE           - The system is not in a state where dimming zones can be queried.
+ * @retval tvERROR_GENERAL                 - Underlying failures (e.g., hardware issues, memory errors).
+ * @retval tvERROR_OPERATION_NOT_SUPPORTED - The platform does not support dimming zones.
  *
  * @pre TvInit() should be called before calling this API.
  */
@@ -3223,11 +3221,11 @@ tvError_t GetCustom2PointWhiteBalance(tvWBColor_t color, tvWBControl_t control, 
 /**
  * @brief Gets the Custom2PointWhiteBalance capabilities.
  *
- * This function gets the Custom2PointWhiteBalance capabilities from the Custom2PointWhiteBalance section of the pq_capabilities.json.
+ * This function gets the Custom2PointWhiteBalance capabilities from the Custom2PointWhiteBalance section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure that lists the different
  * configuration contexts that this feature can be configured for.
@@ -3241,21 +3239,27 @@ tvError_t GetCustom2PointWhiteBalance(tvWBColor_t color, tvWBControl_t control, 
  * @param[out] min_offset       - Minimum Saturation.
  * @param[out] max_gain         - Maximum Gain.
  * @param[out] max_offset       - Maximum Saturation.
- * @param[out] color - A structure representing the supported white balance color components.
- * @param[out] component - A structure defining the controls available for white balance adjustments.
- * @param[out] num_color - The total number of supported white balance color components.
- *                       - Represents the number of elements in the 'color' array.
- * @param[out] num_control - The total number of supported white balance control options.
- *                         - Represents the number of elements in the 'component' array.
+ * @param[out] color            - Returns a pointer to an array of platform-supported white balance color components.
+ *                              - Values will be members of ::tvWBColor_t.
+ *                              - The returned array must not be freed by the caller.
+ *                              - Memory should be allocated in HAL function.
+ * @param[out] control          - Returns a pointer to an array of platform-supported white balance color controls.
+ *                              - Values will be members of ::tvWBControl_t.
+ *                              - The returned array must not be freed by the caller.
+ *                              - Memory should be allocated in HAL function.
+ * @param[out] num_color        - The total number of supported white balance color components.
+ *                              - Represents the number of elements in the 'color' array.
+ * @param[out] num_control      - The total number of supported white balance control options.
+ *                              - Represents the number of elements in the 'component' array.
  * @param[out] context_caps     - A capabilities structure listing the configuration contexts supported.
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3267,8 +3271,10 @@ tvError_t GetCustom2PointWhiteBalanceCaps ( int *min_gain, int *min_offset, int 
  * This function saves the WhiteBalance in picture profile database for the specific primary video format type
  * and primary video source. The saved Whitebalance value should be applied automatically whenever the
  * specified specified primary video format is played and specified primary video source is selected.
+ *
  * Gain                             - Modifies the intensity of Red, Green, and Blue at the brighter level
  * Offset                           - Modifies the intensity of Red, Green, and Blue at the darker level
+ *
  * The source, format, and picture mode shall be validated against the supported video sources, video formats, and
  * picture modes specified in the PQ capability configuration file for the respective feature.
  *
@@ -3295,11 +3301,11 @@ tvError_t SaveCustom2PointWhiteBalance(tvVideoSrcType_t videoSrcType, int pq_mod
  /**
  * @brief Gets the precision detail capabilities.
  *
- * This function gets the PrecisionDetail capabilities from the PrecisionDetail section of the pq_capabilities.json.
+ * This function gets the PrecisionDetail capabilities from the PrecisionDetail section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure that lists the different
  * configuration contexts that this feature can be configured for.
@@ -3310,16 +3316,16 @@ tvError_t SaveCustom2PointWhiteBalance(tvVideoSrcType_t videoSrcType, int pq_mod
  * If the platform does not support precision detail, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
  * @param[out] max_precision - Maximum Precision value
- *                          - The minimum value will be 0.
+ *                           - The minimum value will be 0.
  * @param[out] context_caps  - A capabilities structure listing the configuration contexts supported.
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3332,18 +3338,18 @@ tvError_t GetPrecisionDetailCaps(int* max_precision, tvContextCaps_t ** context_
  * primary video format played and picture mode selected.
  * If the platform does not support precision detail, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
- * @param[in] videoSrcType - Source input value. Valid value will be a member of ::tvVideoSrcType_t
- * @param[in] pq_mode - Picture mode index. Valid value will be a member of ::tvPQModeIndex_t
- * @param[in] videoFormatType - Video format type value. Valid value will be a member of ::tvVideoFormatType_t
+ * @param[in] videoSrcType     - Source input value. Valid value will be a member of ::tvVideoSrcType_t
+ * @param[in] pq_mode          - Picture mode index. Valid value will be a member of ::tvPQModeIndex_t
+ * @param[in] videoFormatType  - Video format type value. Valid value will be a member of ::tvVideoFormatType_t
  * @param[out] precisionDetail - Current precision detail setting. Valid values are ( 0=disabled, 1=enabled )
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3363,18 +3369,18 @@ tvError_t GetPrecisionDetail(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq_m
  *
  * If the platform does not support precision detail, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
- * @param[in] videoSrcType - Source input value. Valid value will be a member of ::tvVideoSrcType_t
- * @param[in] pq_mode - Picture mode index. Valid value will be a member of ::tvPQModeIndex_t
+ * @param[in] videoSrcType    - Source input value. Valid value will be a member of ::tvVideoSrcType_t
+ * @param[in] pq_mode         - Picture mode index. Valid value will be a member of ::tvPQModeIndex_t
  * @param[in] videoFormatType - Video format type value. Valid value will be a member of ::tvVideoFormatType_t
  * @param[in] precisionDetail - Current precision detail setting. Valid values are ( 0=disabled, 1=enabled )
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3383,11 +3389,11 @@ tvError_t SetPrecisionDetail(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq_m
 /**
  * @brief Gets all SDR gamma setting capabilities supported by the platform.
  *
- * This function gets the SDRGamma capabilities from the SDRGamma section of the pq_capabilities.json.
+ * This function gets the SDRGamma capabilities from the SDRGamma section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure that lists the different
  * configuration contexts that this feature can be configured for.
@@ -3397,21 +3403,21 @@ tvError_t SetPrecisionDetail(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq_m
  *
  * If the platform does not support SDR gamma setting, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
- * @param[out] sdr_gamma     - Returns a pointer to an array of supported SDR gamma settings.
- *                           - Values will be members of ::tvPQModeIndex_t.
- *                           - The returned array must not be freed by the caller.
- *                           - Memory should be allocated in HAL function
+ * @param[out] sdr_gamma      - Returns a pointer to an array of supported SDR gamma settings.
+ *                            - Values will be members of ::tvSdrGamma_t.
+ *                            - The returned array must not be freed by the caller.
+ *                            - Memory should be allocated in HAL function
  * @param[out] num_sdr_gamma  - The total number of supported SDR gamma settings.
  *                            - Represents the number of elements in the `sdr_gamma` array.
- * @param[out] context_caps  - A capabilities structure listing the configuration contexts supported.
+ * @param[out] context_caps   - A capabilities structure listing the configuration contexts supported.
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3423,16 +3429,16 @@ tvError_t GetSdrGammaCaps(tvSdrGamma_t ** sdr_gamma, size_t * num_sdr_gamma, tvC
  * If the platform does not support an SDR gamma setting, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
  * @param[in] videoSrcType - Source input value. Valid value will be a member of ::tvVideoSrcType_t
- * @param[in] pq_mode - Picture mode index. Valid value will be a member of ::tvPQModeIndex_t
- * @param[out] sdrGamma - SDR gamma setting. Valid value will be a member of ::tvSdrGamma_t.
+ * @param[in] pq_mode      - Picture mode index. Valid value will be a member of ::tvPQModeIndex_t
+ * @param[out] sdrGamma    - SDR gamma setting. Valid value will be a member of ::tvSdrGamma_t.
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3455,16 +3461,16 @@ tvError_t GetSdrGamma(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq_mode, tv
  * If the platform does not support an SDR gamma setting, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
  * @param[in] videoSrcType - Source input value. Valid value will be a member of ::tvVideoSrcType_t
- * @param[in] pq_mode - Picture mode index. Valid value will be a member of ::tvPQModeIndex_t
- * @param[in] sdrGamma - Value of the SDR gamma to be set. Valid value will be member of ::tvSdrGamma_t
+ * @param[in] pq_mode      - Picture mode index. Valid value will be a member of ::tvPQModeIndex_t
+ * @param[in] sdrGamma     - Value of the SDR gamma to be set. Valid value will be member of ::tvSdrGamma_t
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Input parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Input parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3473,15 +3479,15 @@ tvError_t SetSdrGamma(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq_mode, tv
 /**
  * @brief Gets the maximum local contrast enhancement setting value supported by the platform.
  *
- * This function gets the LocalContrastEnhancement capabilities from the LocalContrastEnhancement section of the pq_capabilities.json.
+ * This function gets the LocalContrastEnhancement capabilities from the LocalContrastEnhancement section of the
+ * PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
- * The local contrast enhancement setting ranges from 0..N inclusive where 0 is OFF and N is the maximum effect
-level and
- * value supported by the platform. The value of N is returned by this function.
+ * The local contrast enhancement setting ranges from 0..N inclusive where 0 is OFF and N is the maximum effect level
+ * and value supported by the platform. The value of N is returned by this function.
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure that lists the different
  * configuration contexts that this feature can be configured for.
@@ -3489,20 +3495,19 @@ level and
  * The capabilities structure returned by this call is allocated by the HAL function and shall
  * be safe to reference for the lifetime of the process.
  *
- * If the platform does not support a local contrast enhancement setting, then tvERROR_OPERATION_NOT_SUPPORTED is
-returned.
+ * If the platform does not support a local contrast enhancement setting, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
  * @param[out] maxLocalContrastEnhancement - Maximum local contrast enhancement setting value.
  *                                         - The minimum value will be 0.
- * @param[out] context_caps - A capabilities structure listing the configuration contexts supported.
+ * @param[out] context_caps                - A capabilities structure listing the configuration contexts supported.
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3523,20 +3528,20 @@ tvError_t GetLocalContrastEnhancementCaps(int * maxLocalContrastEnhancement, tvC
  *
  * If the platform does not support local contrast enhancement, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
- * @param[in] videoSrcType    - Source input value. Valid value will be a member of ::tvVideoSrcType_t
- * @param[in] pq_mode         - Picture mode index. Valid value will be a member of ::tvPQModeIndex_t
- * @param[in] videoFormatType - Video format type value. Valid value will be a member of ::tvVideoFormatType_t
+ * @param[in] videoSrcType             - Source input value. Valid value will be a member of ::tvVideoSrcType_t
+ * @param[in] pq_mode                  - Picture mode index. Valid value will be a member of ::tvPQModeIndex_t
+ * @param[in] videoFormatType          - Video format type value. Valid value will be a member of ::tvVideoFormatType_t
  * @param[in] localContrastEnhancement - Value of the local contrast enhancement to be set.
  *                                     - Valid values are from 0..N where 0=OFF and N is the maximum effect level, 
  *                                     - returned by GetLocalContrastEnhancementCaps().
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Input parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Input parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3559,11 +3564,11 @@ tvError_t SetLocalContrastEnhancement(tvVideoSrcType_t videoSrcType, tvPQModeInd
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Input parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Input parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3572,11 +3577,11 @@ tvError_t GetLocalContrastEnhancement(tvVideoSrcType_t videoSrcType, tvPQModeInd
 /**
  * @brief Gets the maximum MPEG noise reduction setting value supported by the platform.
  *
- * This function gets the MPEGNoiseReduction capabilities from the MPEGNoiseReduction section of the pq_capabilities.json.
+ * This function gets the MPEGNoiseReduction capabilities from the MPEGNoiseReduction section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The MPEG noise reduction setting ranges from 0..N inclusive where 0 is OFF and N is the maximum effect level and
  * value supported by the platform. The value of N is returned by this function.
@@ -3595,11 +3600,11 @@ tvError_t GetLocalContrastEnhancement(tvVideoSrcType_t videoSrcType, tvPQModeInd
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3628,11 +3633,11 @@ tvError_t GetMPEGNoiseReductionCaps(int * maxMPEGNoiseReduction, tvContextCaps_t
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Input parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Input parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3654,11 +3659,11 @@ tvError_t SetMPEGNoiseReduction(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t p
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Input parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Input parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3667,11 +3672,11 @@ tvError_t GetMPEGNoiseReduction(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t p
 /**
  * @brief Gets the maximum digital noise reduction setting value supported by the platform.
  *
- * This function gets the DigitalNoiseReduction capabilities from the DigitalNoiseReduction section of the pq_capabilities.json.
+ * This function gets the DigitalNoiseReduction capabilities from the DigitalNoiseReduction section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The digital noise reduction setting ranges from 0..N inclusive where 0 is OFF and N is the maximum effect level and
  * value supported by the platform. The value of N is returned by this function.
@@ -3690,11 +3695,11 @@ tvError_t GetMPEGNoiseReduction(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t p
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3723,11 +3728,11 @@ tvError_t GetDigitalNoiseReductionCaps(int * maxDigitalNoiseReduction, tvContext
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Input parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Input parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3750,11 +3755,11 @@ tvError_t SetDigitalNoiseReduction(tvVideoSrcType_t videoSrcType, tvPQModeIndex_
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Input parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Input parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3763,11 +3768,11 @@ tvError_t GetDigitalNoiseReduction(tvVideoSrcType_t videoSrcType, tvPQModeIndex_
 /**
  * @brief Gets the maximum AI super resolution setting value supported by the platform.
  *
- * This function gets the AISuperResolution capabilities from the AISuperResolution section of the pq_capabilities.json.
+ * This function gets the AISuperResolution capabilities from the AISuperResolution section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The AI super resolution setting ranges from 0..N inclusive where 0 is OFF and N is the maximum effect level and
  * value supported by the platform. The value of N is returned by this function.
@@ -3786,11 +3791,11 @@ tvError_t GetDigitalNoiseReduction(tvVideoSrcType_t videoSrcType, tvPQModeIndex_
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3819,11 +3824,11 @@ tvError_t GetAISuperResolutionCaps(int * maxAISuperResolution, tvContextCaps_t *
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Input parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Input parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3846,11 +3851,11 @@ tvError_t SetAISuperResolution(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Input parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Input parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3859,11 +3864,11 @@ tvError_t GetAISuperResolution(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq
 /**
  * @brief Gets the maximum MEMC setting value supported by the platform.
  *
- * This function gets the MEMC capabilities from the MEMC section of the pq_capabilities.json.
+ * This function gets the MEMC capabilities from the MEMC section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The MEMC setting ranges from 0..N inclusive where 0 is OFF and N is the maximum effect level and
  * value supported by the platform. The value of N is returned by this function.
@@ -3878,16 +3883,15 @@ tvError_t GetAISuperResolution(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq
  *
  * @param[out] maxMEMC      - Maximum MEMC setting value.
  *                          - The minimum value will be 0.
- *
  * @param[out] context_caps - A capabilities structure listing the configuration contexts supported.
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3916,11 +3920,11 @@ tvError_t GetMEMCCaps(int * maxMEMC, tvContextCaps_t ** context_caps);
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Input parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Input parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3943,11 +3947,11 @@ tvError_t SetMEMC(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq_mode, tvVide
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Input parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Input parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -3956,11 +3960,11 @@ tvError_t GetMEMC(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq_mode, tvVide
 /**
  * @brief Gets the multi-point white balance capabilities supported by the platform.
  *
- * This function gets the MultiPointWB capabilities from the MultiPointWB section of the pq_capabilities.json.
+ * This function gets the MultiPointWB capabilities from the MultiPointWB section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The number of supported multi-point white balance (gamma) points used in the HAL is returned in `num_hal_matrix_points`.
  * The HAL must be given this number of points when a white balance gamma adjustment matrix is set.
@@ -3995,11 +3999,11 @@ tvError_t GetMEMC(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq_mode, tvVide
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -4032,11 +4036,11 @@ tvError_t GetMultiPointWBCaps(int * num_hal_matrix_points, int * rgb_min, int * 
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Input parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Input parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -4057,9 +4061,9 @@ tvError_t SetMultiPointWBMatrix(tvColorTemp_t colorTemp, tvPQModeIndex_t pq_mode
 * @param[in] pq_mode           - Picture mode index. Valid value will be a member of ::tvPQModeIndex_t
 * @param[in] videoFormatType   - Video format type value. Valid value will be a member of ::tvVideoFormatType_t
 * @param[in] videoSrcType      - Source input value. Valid value will be a member of ::tvVideoSrcType_t
-* @param[in] r                 - Array of red values.  Element values must be `rgb_min` <= r <= `rgb_max` as returned by GetMultiPointWBCaps().
-* @param[in] g                 - Array of green values.  Element values must be `rgb_min` <= g <= `rgb_max` as returned by GetMultiPointWBCaps().
-* @param[in] b                 - Array of blue values.  Element values must be `rgb_min` <= b <= `rgb_max` as returned by GetMultiPointWBCaps().
+* @param[out] r                - Array of red values.  Element values must be `rgb_min` <= r <= `rgb_max` as returned by GetMultiPointWBCaps().
+* @param[out] g                - Array of green values.  Element values must be `rgb_min` <= g <= `rgb_max` as returned by GetMultiPointWBCaps().
+* @param[out] b                - Array of blue values.  Element values must be `rgb_min` <= b <= `rgb_max` as returned by GetMultiPointWBCaps().
 *
 * @return tvError_t
 *
@@ -4076,11 +4080,11 @@ tvError_t GetMultiPointWBMatrix(tvColorTemp_t colorTemp, tvPQModeIndex_t pq_mode
 /**
  * @brief Gets the Dolby Vision PQ Calibration setting capabilities supported by the platform.
  *
- * This function gets the DolbyVisionCalibration capabilities from the DolbyVisionCalibration section of the pq_capabilities.json.
+ * This function gets the DolbyVisionCalibration capabilities from the DolbyVisionCalibration section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  * The min and max values for Tmax, Tmin, Tgamma, Rx, Ry, Gx, Ry, Bx, By, Wx and Wy are returned.
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure that lists the different
@@ -4093,28 +4097,27 @@ tvError_t GetMultiPointWBMatrix(tvColorTemp_t colorTemp, tvPQModeIndex_t pq_mode
  *
  * If the platform does not support Dolby Vision PQ Calibration, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
- * @param[out] min_values   - Returns a pointer to an structure which contains minimum values of DV calibration params.
- *                          - The returned Pointer must not be freed by the caller.
- *                          - Memory should be allocated in HAL function
- * @param[out] max_values   - Returns a pointer to an structure which contains maximum values of DV calibration params.
- *                          - The returned Pointer must not be freed by the caller.
- *                          - Memory should be allocated in HAL function
- * @param[out] component    - Returns a pointer to an array of platform-supported component type.
- *                          - Values will be members of ::tvDVCalibrationComponent_t.
- *                          - The returned array must not be freed by the caller.
- *                          - Memory should be allocated in HAL function
+ * @param[out] min_values    - Returns a pointer to an structure which contains minimum values of DV calibration params.
+ *                           - The returned Pointer must not be freed by the caller.
+ *                           - Memory should be allocated in HAL function
+ * @param[out] max_values    - Returns a pointer to an structure which contains maximum values of DV calibration params.
+ *                           - The returned Pointer must not be freed by the caller.
+ *                           - Memory should be allocated in HAL function
+ * @param[out] component     - Returns a pointer to an array of platform-supported component type.
+ *                           - Values will be members of ::tvDVCalibrationComponent_t.
+ *                           - The returned array must not be freed by the caller.
+ *                           - Memory should be allocated in HAL function
  * @param[out] num_component - The total number of supported DVCalibration component types.
  *                           - Represents the number of elements in the 'component' array.
- *
  * @param[out] context_caps  - A capabilities structure listing the configuration contexts supported.
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -4141,11 +4144,11 @@ tvError_t GetDVCalibrationCaps(tvDVCalibrationSettings_t **min_values, tvDVCalib
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Input parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Input parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -4168,11 +4171,11 @@ tvError_t SetDVCalibration(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq_mod
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Input parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Input parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -4193,11 +4196,11 @@ tvError_t GetDVCalibration(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq_mod
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Input parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Input parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -4206,11 +4209,11 @@ tvError_t GetDVCalibrationDefault(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t
 /**
  * @brief Gets the CMS capabilities.
  *
- * This function gets the CMS capabilities from the CMS section of the pq_capabilities.json.
+ * This function gets the CMS capabilities from the CMS section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure that lists the different
  * configuration contexts that this feature can be configured for.
@@ -4233,19 +4236,19 @@ tvError_t GetDVCalibrationDefault(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t
  *                              - Values will be members of ::tvComponentType_t.
  *                              - The returned array must not be freed by the caller.
  *                              - Memory should be allocated in HAL function
- * @param[out] num_color - The total number of supported component colors.
- *                       - Represents the number of elements in the 'color'' array.
- * @param[out] num_component - The total number of supported component types.
- *                           -Represents the number of elements in the 'component' array.
+ * @param[out] num_color        - The total number of supported component colors.
+ *                              - Represents the number of elements in the 'color'' array.
+ * @param[out] num_component    - The total number of supported component types.
+ *                              - Represents the number of elements in the 'component' array.
  * @param[out] context_caps     - A capabilities structure listing the configuration contexts supported.
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -4254,23 +4257,24 @@ tvError_t GetCMSCaps (int *max_hue, int *max_saturation,int *max_luma, tvDataCom
  /**
  * @brief Gets the VideoSource capabilities.
  *
- * This function gets the VideoSource capabilities from the VideoSource section of the pq_capabilities.json.
+ * This function gets the VideoSource capabilities from the VideoSource section of the PQ capability configuration file.
  *
  * If the platform does not support colorTemperature, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
- * @param[out] source       - Returns a pointer to an array of platform-supported video sources.
- *                          - Values will be members of ::tvVideoSrcType_t.
- *                          - The returned array must not be freed by the caller.
- *                          - Memory should be allocated in HAL function
+ * @param[out] source           - Returns a pointer to an array of platform-supported video sources.
+ *                              - Values will be members of ::tvVideoSrcType_t.
+ *                              - The returned array must not be freed by the caller.
+ *                              - Memory should be allocated in HAL function
  * @param[out] num_video_source - The total number of supported video sources.
- *                             - Represents the number of elements in the `source` array.
+ *                              - Represents the number of elements in the `source` array.
+ *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -4279,23 +4283,24 @@ tvError_t GetVideoSourceCaps( tvVideoSrcType_t **source, size_t* num_video_sourc
  /**
  * @brief Gets the VideoFramerate capabilities.
  *
- * This function gets the VideoFramerate capabilities from the VideoFramerate section of the pq_capabilities.json.
+ * This function gets the VideoFramerate capabilities from the VideoFramerate section of the PQ capability configuration file.
  *
  * If the platform does not support colorTemperature, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
- * @param[out] framerate    - Returns a pointer to an array of platform-supported video framerates.
- *                          - Values will be members of ::tvVideoFrameRate_t.
- *                          - The returned array must not be freed by the caller.
- *                          - Memory should be allocated in HAL function
+ * @param[out] framerate           - Returns a pointer to an array of platform-supported video framerates.
+ *                                 - Values will be members of ::tvVideoFrameRate_t.
+ *                                 - The returned array must not be freed by the caller.
+ *                                 - Memory should be allocated in HAL function
  * @param[out] num_video_framerate - The total number of supported video framerates.
- *                             - Represents the number of elements in the `framerate` array.
+ *                                 - Represents the number of elements in the `framerate` array.
+ *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -4304,23 +4309,24 @@ tvError_t GetVideoFrameRateCaps( tvVideoFrameRate_t **framerate, size_t* num_vid
  /**
  * @brief Gets the VideoFormat capabilities.
  *
- * This function gets the VideoFormat capabilities from the VideoFormat section of the pq_capabilities.json.
+ * This function gets the VideoFormat capabilities from the VideoFormat section of the PQ capability configuration file.
  *
  * If the platform does not support colorTemperature, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
- * @param[out] format       - Returns a pointer to an array of platform-supported video formats.
- *                          - Values will be members of ::tvVideoFormatType_t.
- *                          - The returned array must not be freed by the caller.
- *                          - Memory should be allocated in HAL function
+ * @param[out] format           - Returns a pointer to an array of platform-supported video formats.
+ *                              - Values will be members of ::tvVideoFormatType_t.
+ *                              - The returned array must not be freed by the caller.
+ *                              - Memory should be allocated in HAL function
  * @param[out] num_video_format - The total number of supported video formats.
- *                             - Represents the number of elements in the `format` array.
+ *                              - Represents the number of elements in the `format` array.
+ *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -4329,23 +4335,24 @@ tvError_t GetVideoFormatCaps(tvVideoFormatType_t **format, size_t* num_video_for
  /**
  * @brief Gets the VideoResolution capabilities.
  *
- * This function gets the VideoResolution capabilities from the VideoResolution section of the pq_capabilities.json.
+ * This function gets the VideoResolution capabilities from the VideoResolution section of the PQ capability configuration file.
  *
  * If the platform does not support colorTemperature, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
- * @param[out] resolution   - Returns a pointer to an array of platform-supported video resolutions.
- *                          - Values will be members of ::tvVideoResolution_t.
- *                          - The returned array must not be freed by the caller.
- *                          - Memory should be allocated in HAL function
+ * @param[out] resolution           - Returns a pointer to an array of platform-supported video resolutions.
+ *                                  - Values will be members of ::tvVideoResolution_t.
+ *                                  - The returned array must not be freed by the caller.
+ *                                  - Memory should be allocated in HAL function
  * @param[out] num_video_resolution - The total number of supported video resolution.
  *                                  - Represents the number of elements in the `resolution` array.
+ *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -4354,11 +4361,11 @@ tvError_t GetVideoResolutionCaps( tvVideoResolution_t ** resolution, size_t* num
 /**
  * @brief Gets the BacklightMode capabilities.
  *
- * This function gets the BacklightMode capabilities from the BacklightMode section of the pq_capabilities.json.
+ * This function gets the BacklightMode capabilities from the BacklightMode section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file.
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure that lists the different
  * configuration contexts that this feature can be configured for.
@@ -4368,17 +4375,20 @@ tvError_t GetVideoResolutionCaps( tvVideoResolution_t ** resolution, size_t* num
  *
  * If the platform does not support backlight, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
- * @param[out] backlight_mode - A structure representing the supported backlight modes.
+ * @param[out] backlight_mode     - Returns a pointer to an array of platform-supported backlight modes.
+ *                                - Values will be members of ::tvBacklightMode_t.
+ *                                - The returned array must not be freed by the caller.
+ *                                - Memory should be allocated in HAL function
  * @param[out] num_backlight_mode - The total number of supported backlight modes. Represents the number of elements in the backlight_mode array.
- * @param[out] context_caps  - A capabilities structure listing the configuration contexts supported.
+ * @param[out] context_caps       - A capabilities structure containing the configuration contexts supported.
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -4468,11 +4478,11 @@ tvError_t Get2PointWB(tvColorTemp_t colorTemperature, tvWBColor_t color, tvWBCon
 /**
  * @brief Gets the 2PointWhiteBalance capabilities.
  *
- * This function gets the 2PointWhiteBalance capabilities from the 2PointWhiteBalance section of the pq_capabilities.json.
+ * This function gets the 2PointWhiteBalance capabilities from the 2PointWhiteBalance section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and platform_support is true,
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure that lists the different
  * configuration contexts that this feature can be configured for.
@@ -4499,11 +4509,11 @@ tvError_t Get2PointWB(tvColorTemp_t colorTemperature, tvWBColor_t color, tvWBCon
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -4578,11 +4588,11 @@ tvError_t GetDefault2PointWB(tvVideoSrcType_t videoSrcType, int pq_mode,tvVideoF
 /**
  * @brief Gets the Backlight Dimming Level capabilities and maximum Dimming Level setting value supported by the platform.
  *
- * This function gets the Dimming Level capabilities from the "Dimming Level" section of the pq_capabilities.json.
+ * This function gets the Dimming Level capabilities from the "Dimming Level" section of the PQ capability configuration file.
  *
  * If this feature is global (`num_contexts == 0`) and `platform_support` is true,
  * the corresponding picture mode, source, and format entries should be retrieved from the "picturemode" section
- * of pq_capabilities.json
+ * of PQ capability configuration file
  *
  * The Dimming Level setting ranges from 0..N inclusive where 0 is OFF (Fixed Backlight) and N is the maximum dimming effect level
  * supported by the platform. The value of N is returned by this function.
@@ -4604,11 +4614,11 @@ tvError_t GetDefault2PointWB(tvVideoSrcType_t videoSrcType, int pq_mode,tvVideoF
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -4638,11 +4648,11 @@ tvError_t GetBacklightDimmingLevelCaps(int* maxDimmingLevel, tvContextCaps_t** c
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Input parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Input parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
@@ -4664,11 +4674,11 @@ tvError_t SetBacklightDimmingLevel(tvVideoSrcType_t videoSrcType, tvPQModeIndex_
  *
  * @return tvError_t
  *
- * @retval tvERROR_NONE - Success
- * @retval tvERROR_INVALID_PARAM - Input parameter is invalid
- * @retval tvERROR_INVALID_STATE - Interface is not initialized
+ * @retval tvERROR_NONE                    - Success
+ * @retval tvERROR_INVALID_PARAM           - Input parameter is invalid
+ * @retval tvERROR_INVALID_STATE           - Interface is not initialized
  * @retval tvERROR_OPERATION_NOT_SUPPORTED - Operation is not supported
- * @retval tvERROR_GENERAL - Underlying failures - SoC, memory, etc
+ * @retval tvERROR_GENERAL                 - Underlying failures - SoC, memory, etc
  *
  * @pre TvInit() should be called before calling this API
  */
