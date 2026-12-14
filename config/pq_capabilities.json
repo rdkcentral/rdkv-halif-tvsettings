@@ -1707,10 +1707,15 @@
     },
     "MultiPointWB": {
         "platformSupport": true,
-        "points": 20,
-        "rangeInfo": {
+        "uiMatrixPoints": 20,
+        "uiRangeInfo": {
             "from": -30,
             "to": 30
+        },
+        "halMatrixPoints": 256,
+        "halRangeInfo": {
+            "from": 0,
+            "to": 1023
         },
         "ColorTemperature": [
             "Standard",

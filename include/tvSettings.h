@@ -3962,22 +3962,26 @@ tvError_t GetMEMC(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq_mode, tvVide
  * the corresponding pqmode, source, and format entries should be retrieved from the picturemode section
  * of the PQ capability configuration file.
  *
+ * The number of supported multi-point white balance (gamma) points used in the UI is returned
+ * in `multiPointMatrix->ui_gamma.gamma_matrix_points`.
+ * All points in the UI matrix are evenly spaced from 0.0 to 1.0.
+ *
  * The number of supported multi-point white balance (gamma) points used in the HAL is returned
- * in `multiPointMatrix->hal_gamma_matrix_points`.
+ * in `multiPointMatrix->hal_gamma.gamma_matrix_points`.
  * The HAL must be given this number of points when a white balance gamma adjustment matrix is set.
- * All points in the HAL matrix are evenly spaced from 0.0 to 1.0.
  *
  * The min and max values for red, green and blue values for each point in the UI gamma adjustment matrix
- * are returned in `multiPointMatrix->ui_gamma_rgb_min` and `multiPointMatrix->ui_gamma_rgb_max`.
+ * are returned in `multiPointMatrix->ui_gamma.gamma_rgb_min` and `multiPointMatrix->ui_gamma.gamma_rgb_max`.
+ *
+ * The min and max values for red, green and blue values for each point in the HAL gamma adjustment matrix
+ * are returned in `multiPointMatrix->hal_gamma.gamma_rgb_min` and `multiPointMatrix->hal_gamma.gamma_rgb_max`.
  *
  * The UI gamma adjustment matrix may contain a different number of points to the HAL gamma adjustment matrix,
  * primarily to reduce the number of points that need adjustment during user calibration.
  * While it is typical for the HAL matrix to contain 256 or 1024 points, the UI matrix will typically have 11 or 20.
- * Where a UI matrix has a low count (<20) then the interval of each point may not be evenly spaced.
- * The `multiPointMatrix->ui_matrix_positions` receives a pointer to an array of positions related to the UI gamma adjustment matrix.
  *
- * The same capabilities apply to any multi-point white balance gamma matrix; any picture mode,
- * color temperature, video source and video format.
+ * The same capabilities apply to any multi-point white balance gamma matrix; any picture mode, video source,
+ * video format and color temperature.
  *
  * The `context_caps` parameter receives a pointer to a `tvContextCaps_t` structure that lists the different
  * configuration contexts that this feature can be configured for.
@@ -4029,7 +4033,8 @@ tvError_t GetMultiPointWBCaps(tvMultiPointWB_t **multiPointMatrix, tvColorTemp_t
  * The matrix values are applied in the PQ module if the current picture mode, primary video format and primary video source match the parameters.
  *
  * The red, green and blue values are provided for all points in the matrix.
- * The 'r', 'g' and 'b' parameters point to integer arrays which must contain `num_hal_matrix_points` elements as returned by GetMultiPointWBCaps().
+ * The 'r', 'g' and 'b' parameters point to integer arrays which must contain `multiPointMatrix->hal_gamma.gamma_matrix_points` elements
+ * as returned by GetMultiPointWBCaps().
  *
  * If the platform does not support multi-point white balance, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
@@ -4037,9 +4042,12 @@ tvError_t GetMultiPointWBCaps(tvMultiPointWB_t **multiPointMatrix, tvColorTemp_t
  * @param[in] pq_mode         - Picture mode index. Valid value will be a member of ::tvPQModeIndex_t
  * @param[in] videoFormatType - Video format type value. Valid value will be a member of ::tvVideoFormatType_t
  * @param[in] colorTemp       - Color temperature type value. Valid value will be a member of ::tvColorTemp_t
- * @param[in] r               - Array of red values. Element values must be `rgb_min` <= r <= `rgb_max` as returned by GetMultiPointWBCaps().
- * @param[in] g               - Array of green values. Element values must be `rgb_min` <=g <= `rgb_max` as returned by GetMultiPointWBCaps().
- * @param[in] b               - Array of blue values. Element values must be `rgb_min` <=b <= `rgb_max` as returned by GetMultiPointWBCaps().
+ * @param[in] r               - Array of red values.
+ *                            - Element values must be `multiPointMatrix->hal_gamma.gamma_rgb_min` <= r <= `multiPointMatrix->hal_gamma.gamma_rgb_max` as returned by GetMultiPointWBCaps().
+ * @param[in] g               - Array of green values.
+ *                            - Element values must be `multiPointMatrix->hal_gamma.gamma_rgb_min` <= g <= `multiPointMatrix->hal_gamma.gamma_rgb_max` as returned by GetMultiPointWBCaps().
+ * @param[in] b               - Array of blue values.
+ *                            - Element values must be `multiPointMatrix->hal_gamma.gamma_rgb_min` <= b <= `multiPointMatrix->hal_gamma.gamma_rgb_max` as returned by GetMultiPointWBCaps().
  *
  * @return tvError_t
  *
@@ -4060,17 +4068,21 @@ tvError_t SetMultiPointWBMatrix(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t p
 * primary video format and primary video source.
 *
 * The red, green and blue values are provided for all points in the matrix.
-* The 'r', 'g' and 'b' parameters point to integer arrays which must contain `num_hal_matrix_points` elements as returned by GetMultiPointWBCaps().
+* The 'r', 'g' and 'b' parameters point to integer arrays which must contain `multiPointMatrix->hal_gamma.gamma_matrix_points` elements
+* as returned by GetMultiPointWBCaps().
 *
 * If the platform does not support multi-point white balance, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
 *
-* @param[in] videoSrcType      - Source input value. Valid value will be a member of ::tvVideoSrcType_t
-* @param[in] pq_mode           - Picture mode index. Valid value will be a member of ::tvPQModeIndex_t
-* @param[in] videoFormatType   - Video format type value. Valid value will be a member of ::tvVideoFormatType_t
-* @param[in] colorTemp         - Color temperature type value. Valid value will be a member of ::tvColorTemp_t
-* @param[in] r                 - Array of red values.  Element values must be `rgb_min` <= r <= `rgb_max` as returned by GetMultiPointWBCaps().
-* @param[in] g                 - Array of green values.  Element values must be `rgb_min` <= g <= `rgb_max` as returned by GetMultiPointWBCaps().
-* @param[in] b                 - Array of blue values.  Element values must be `rgb_min` <= b <= `rgb_max` as returned by GetMultiPointWBCaps().
+* @param[in] videoSrcType     - Source input value. Valid value will be a member of ::tvVideoSrcType_t
+* @param[in] pq_mode          - Picture mode index. Valid value will be a member of ::tvPQModeIndex_t
+* @param[in] videoFormatType  - Video format type value. Valid value will be a member of ::tvVideoFormatType_t
+* @param[in] colorTemp        - Color temperature type value. Valid value will be a member of ::tvColorTemp_t
+ * @param[in] r               - Array of red values.
+ *                            - Element values must be `multiPointMatrix->hal_gamma.gamma_rgb_min` <= r <= `multiPointMatrix->hal_gamma.gamma_rgb_max` as returned by GetMultiPointWBCaps().
+ * @param[in] g               - Array of green values.
+ *                            - Element values must be `multiPointMatrix->hal_gamma.gamma_rgb_min` <= g <= `multiPointMatrix->hal_gamma.gamma_rgb_max` as returned by GetMultiPointWBCaps().
+ * @param[in] b               - Array of blue values.
+ *                            - Element values must be `multiPointMatrix->hal_gamma.gamma_rgb_min` <= b <= `multiPointMatrix->hal_gamma.gamma_rgb_max` as returned by GetMultiPointWBCaps().
 *
 * @return tvError_t
 *
