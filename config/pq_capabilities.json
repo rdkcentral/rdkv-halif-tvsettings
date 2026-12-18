@@ -1707,16 +1707,26 @@
     },
     "MultiPointWB": {
         "platformSupport": true,
-        "points": 20,
-        "rangeInfo": {
+        "uiMatrixPoints": 20,
+        "uiRangeInfo": {
             "from": -30,
             "to": 30
+        },
+        "halMatrixPoints": 255,
+        "halRangeInfo": {
+            "from": 0,
+            "to": 1023
         },
         "ColorTemperature": [
             "Standard",
             "Warm",
             "Cold",
             "UserDefined"
+        ],
+         "color": [
+            "Red",
+            "Green",
+            "Blue"
         ],
         "context": {
             "Standard": {

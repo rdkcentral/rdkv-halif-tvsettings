@@ -694,6 +694,32 @@ typedef enum
 } tvSdrGamma_t;
 
 /**
+ * @brief Structure defining the Gamma White balance matrix capabilities.
+ *
+ * This structure holds the number of gamma matrix points and the
+ * supported RGB adjustment range.
+ *
+ */
+typedef struct {
+    int gamma_matrix_points;   //!< Gamma Matrix Points
+    int gamma_rgb_min;         //!< Gamma RGB Min
+    int gamma_rgb_max;         //!< Gamma RGB Max
+} tvGammaMatrix_t;
+
+/**
+ * @brief Structure defining the supported Multi-Point White balance capabilities.
+ *
+ * This structure holds the HAL and UI gamma matrix capabilities, including the
+ * supported matrix points, RGB adjustment range, and UI gamma matrix positions.
+ *
+ */
+typedef struct {
+    tvGammaMatrix_t hal_gamma;      //!< Represents HAL Gamma Values
+    tvGammaMatrix_t ui_gamma;       //!< Represents UI Gamma Values
+    double *ui_matrix_positions;    //!< Array of UI Matrix Positions
+} tvMultiPointWB_t;
+
+/**
  * @brief Enumeration defining the supported DolbyVisionCalibration Components
  *
  */
