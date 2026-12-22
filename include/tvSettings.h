@@ -594,7 +594,7 @@ tvError_t SetCurrentBacklightMode(tvBacklightMode_t blMode);
  *
  * This function updates the new dimming mode to hardware. The change is applied for current primary video source selected,
  * video format played and picture mode selected and if successful will be saved in override picture profile database.
- * The saved dimming mode value should be applied automatically whenever the  current picture mode, current primary video format
+ * The saved dimming mode value should be applied automatically whenever the current picture mode, current primary video format
  * and current primary video source are selected.
  * If peak brightness capablity of the panel changes as a result of dimming mode change reload the edid accordingly
  * to update VSVDB string if video format currently playing is handled via Dolby Vision core.
@@ -707,7 +707,7 @@ tvError_t GetTVDimmingModeCaps(tvDimmingMode_t** dimming_mode, size_t* num_dimmi
  *
  * This function updates the new local dimming level to hardware. The change is applied for current primary video source selected,
  * video format played and picture mode selected and if successful will be saved in override picture profile database.
- * The saved local dimming level value should be applied automatically whenever the  current picture mode, current primary video format
+ * The saved local dimming level value should be applied automatically whenever the current picture mode, current primary video format
  * and current primary video source are selected.
  * If peak brightness capablity of the panel changes as a result of local dimming level change reload the edid accordingly
  * to update VSVDB string if current video format is handled via Dolby Vision core.
@@ -1980,7 +1980,7 @@ tvError_t SaveSourcePictureMode(tvVideoSrcType_t videoSrcType, tvVideoFormatType
  *
  * This function sets or saves the rgain value for a specfic color temperature and video source. If it is set operation (saveOnly=0) @n
  * the rgb gain and offset for the specified colour temperature will be loaded in white balance module and @n
- * the new red gain value from this API will be applied and saved in the picture profile database.
+ * the new red gain value from this API will be applied to hardware and saved in the picture profile database.
  * The value is discarded and default value from picture profile database is used when primary video format
  * or primary video source or picture mode changes.
  * If it is save operation (saveOnly =1) then the rgain will be saved for the specific video source and colour temperature. The saved
@@ -2031,7 +2031,7 @@ tvError_t GetColorTemp_Rgain_onSource(tvColorTemp_t colorTemp, int* rgain,tvColo
  *
  * This function sets or saves the ggain value for a specfic color temperature and video source. If it is set operation (saveOnly=0) @n
  * the rgb gain and offset for the specified colour temperature will be loaded in white balance module and @n
- * the new green gain value from this API will be applied and saved in the picture profile database.
+ * the new green gain value from this API will be applied to hardware and saved in the picture profile database.
  * The value is discarded and default value from picture profile database is used when primary video format
  * or primary video source or picture mode changes.
  * If it is save operation (saveOnly =1) then the ggain will be saved for the specific video source and colour temperature. The saved
@@ -2082,7 +2082,7 @@ tvError_t GetColorTemp_Ggain_onSource(tvColorTemp_t colorTemp, int* ggain,tvColo
  *
  * This function sets or saves the bgain value for a specfic color temperature and video source. If it is set operation (saveOnly=0) @n
  * the rgb gain and offset for the specified colour temperature will be loaded in white balance module and @n
- * the new blue gain value from this API will be applied and saved in the picture profile database.
+ * the new blue gain value from this API will be applied to hardware and saved in the picture profile database.
  * The value is discarded and default value from picture profile database is used when primary video format
  * or primary video source or picture mode changes.
  * If it is save operation (saveOnly =1) then the bgain will be saved for the specific video source and colour temperature. The saved
@@ -2133,7 +2133,7 @@ tvError_t GetColorTemp_Bgain_onSource(tvColorTemp_t colorTemp, int* bgain,tvColo
  *
  * This function sets or saves the rpostoffset value for a specfic color temperature and video source. If it is set operation (saveOnly=0) @n
  * the rgb gain and offset for the specified colour temperature will be loaded in white balance module and @n
- * the new rpostoffset gain value from this API will be applied and saved in the picture profile database.
+ * the new rpostoffset gain value from this API will be applied to hardware and saved in the picture profile database.
  * The value is discarded and default value from picture profile database is used when primary video format
  * or primary video source or picture mode changes.
  * If it is save operation (saveOnly =1) then the rpostoffset will be saved for the specific video source and colour temperature. The saved
@@ -2183,7 +2183,7 @@ tvError_t GetColorTemp_R_post_offset_onSource(tvColorTemp_t colorTemp, int* rpos
  *
  * This function sets or saves the gpostoffset value for a specfic color temperature and video source. If it is set operation (saveOnly=0) @n
  * the rgb gain and offset for the specified colour temperature will be loaded in white balance module and @n
- * the new gpostoffset gain value from this API will be applied and saved in the picture profile database.
+ * the new gpostoffset gain value from this API will be applied to hardware and saved in the picture profile database.
  * The value is discarded and default value from picture profile database is used when primary video format
  * or primary video source or picture mode changes.
  * If it is save operation (saveOnly =1) then the gpostoffset will be saved for the specific video source and colour temperature. The saved
@@ -2233,7 +2233,7 @@ tvError_t GetColorTemp_G_post_offset_onSource(tvColorTemp_t colorTemp, int* gpos
  *
  * This function sets or saves the bpostoffset value for a specfic color temperature and video source. If it is set operation (saveOnly=0) @n
  * the rgb gain and offset for the specified colour temperature will be loaded in white balance module and @n
- * the new bpostoffset gain value from this API will be applied and saved in the picture profile database.
+ * the new bpostoffset gain value from this API will be applied to hardware and saved in the picture profile database.
  * The value is discarded and default value from picture profile database is used when primary video format
  * or primary video source or picture mode changes.
  * If it is save operation (saveOnly =1) then the bpostoffset will be saved for the specific video source and colour temperature. The saved
@@ -2385,7 +2385,7 @@ tvError_t GetGammaTable(unsigned short *pData_R, unsigned short *pData_G, unsign
  * @brief Saves the gamma calibrated values
  *
  * This function saves the gamma calibrated values in picture profile database for the primary colors for a specific color temperature.
- * The saved gamma calibrated values will be automatically applied when the specified colour temperature choice is made
+ * The saved gamma calibrated values should be applied automatically whenever the specified colour temperature choice is made
  * as a result of picture mode change or primary video source change or primary video format change.
  * There will be no change in current gamma calibrated values applied in PQ module.
  *
@@ -2451,7 +2451,7 @@ tvError_t SetDvTmaxValue(int value);
  * @brief Saves the Dolby vision TMAX parameter
  *
  * This function saves the Dolby vision TMAX parameter in picture profile database for the specified LDIM state level.
- * The saved TMAX value will be applied in Dolby Vision core whenever the specified ldim state level is selected
+ * The saved Dolby vision TMAX value should be applied automatically whenever the specified ldim state level is selected
  * as a result of picture mode change or primary video source change or primary video format change.
  * There will be no change in current Dolby vision TMAX parameter values applied in PQ module.
  *
@@ -2496,7 +2496,7 @@ tvError_t GetSupportedComponentColor(int *blComponentColor);
  * This function uses specified saturation property for the specified colour and adjust the default colour properties
  * of the colour management system. The change is applied for current primary video source selected,
  * video format played and picture mode selected and if successfull will be saved in override picture profile database.
- * The saved component saturation value for the specified colour will take effect automatically whenever the
+ * The saved component saturation value for the specified colour should be applied automatically whenever the
  * current picture mode, current primary video format and current video source are again selected in future.
  *
  * @param[in] blSaturationColor          - Component color. Valid value will be one of the member of ::tvDataComponentColor_t.
@@ -2546,7 +2546,7 @@ tvError_t GetCurrentComponentSaturation(tvDataComponentColor_t blSaturationColor
  * This function uses specified hue property for the specified colour and adjust the default colour properties
  * of the colour management system. The change is applied for current primary video source selected,
  * video format played and picture mode selected and if successfull will be saved in override picture profile database.
- * The saved component hue value for the specified colour will take effect automatically whenever the
+ * The saved component hue value for the specified colour should be applied automatically whenever the
  * current picture mode, current primary video format and current video source are again selected in future.
  *
  * @param[in] blHueColor               - Component color. Valid value will be a member of ::tvDataComponentColor_t
@@ -2595,7 +2595,7 @@ tvError_t GetCurrentComponentHue(tvDataComponentColor_t blHueColor, int *hue);
  * This function uses specified luma property for the specified colour and adjust the default colour properties
  * of the colour management system. The change is applied for current primary video source selected,
  * video format played and picture mode selected and if successfull will be saved in override picture profile database.
- * The saved component luma value for the specified colour will take effect automatically whenever the
+ * The saved component luma value for the specified colour should be applied automatically whenever the
  * current picture mode, current primary video format and current video source are again selected in future.
  *
  * @param[in] blLumaColor            - Component color. Valid value will be a member of ::tvDataComponentColor_t
@@ -2642,8 +2642,8 @@ tvError_t GetCurrentComponentLuma(tvDataComponentColor_t blLumaColor, int *Luma)
  * @brief Save the CMS value
  *
  * This function saves the CMS value in override picture profile database for the specific picture mode, primary video format type
- * and primary video source. The saved CMS value should automatically take effect whenever the
- * specified picture mode is selected, specified primary video format is played, specified primary video source is selected
+ * and primary video source. The saved CMS value should be applied automatically whenever the
+ * specified picture mode is selected, specified primary video format is played and specified primary video source is selected
  * and the CMS state is enabled for that combination. There will be no change in current CMS value applied in colour management system.
  * When the component_type is passed as COMP_NONE and color_type is passed as tvDataColor_NONE, the cms_value
  * refers to CMS state.
@@ -2685,7 +2685,7 @@ tvError_t GetCurrentComponentLuma(tvDataComponentColor_t blLumaColor, int *Luma)
  * for RGBCMY colours will not be used to adjust default properties.
  * The change is applied for current primary video source selected, video format played and picture mode selected
  * and if successfull will be saved in override picture profile database. The saved CMS state value should be
- * take effect automatically whenever the  current picture mode, current primary video format
+ * applied automatically whenever the current picture mode, current primary video format
  * and current primary video source are again selected in future.
  *
  * @param[in] enableCMSState        - CMS state to be set. @n
@@ -3374,12 +3374,11 @@ tvError_t GetPrecisionDetail(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq_m
 /**
  * @brief Sets the precision detail setting.
  *
- * This function sets the new precision detail setting, which only applies to the certain video formats in specific
- * picture modes and sources.
- * The change is applied to hardware if the current video format (DV),video source and picture mode (DV IQ or DV Bright) support
- * precision detail.
- * The saved precision detail setting shall be applied automatically whenever the specified picture mode, primary video source
- * and primary video format is selected.
+ * This function sets the new precision detail setting to the hardware if the current video format, video source and
+ * picture mode match the parameters. If successful, the value will be saved in the picture profile database.
+ * The saved precision detail setting should be applied automatically whenever the specified picture mode, primary video source
+ * and primary video format are selected.
+ *
  * The source, format, and picture mode shall be validated against the supported video sources, video formats, and
  * picture modes specified in the PQ capability configuration file for the respective feature.
  *
@@ -3463,12 +3462,10 @@ tvError_t GetSdrGamma(tvVideoSrcType_t videoSrcType, tvPQModeIndex_t pq_mode, tv
 /**
  * @brief Sets an SDR gamma value.
  *
- * This function sets the SDR gamma value in picture profile database for the specific picture mode
- * and primary video source. The saved SDR gamma value shall be applied automatically whenever the
- * specified picture mode is selected and specified primary video source is selected.
+ * This function sets the SDR gamma value to hardware if the current picture mode and video source match the parameters.
+ * If successful, the value will be saved in picture profile database. The saved SDR gamma value should be applied
+ * automatically whenever the specified picture mode and primary video source are selected.
  *
- * The SDR gamma value is applied in the PQ module if the current picture mode and video source match
- * the parameters.
  * The SDR gamma setting is applicable only to SDR video content and shall not be applied to
  * non-SDR video formats.
  * The source and picture mode shall be validated against the supported video sources and
@@ -3533,12 +3530,11 @@ tvError_t GetLocalContrastEnhancementCaps(int * maxLocalContrastEnhancement, tvC
 /**
  * @brief Sets the local contrast enhancement value.
  *
- * This function sets the local contrast enhancement value in the picture profile database for the specified picture mode,
- * primary video format and primary video source. The saved local contrast enhancement value should be applied
- * automatically whenever the specified picture mode, primary video format and primary video source is selected.
+ * This function sets the local contrast enhancement value to hardware if the current picture mode, primary video
+ * format and primary video source match the parameters. If successful, the value will be saved in picture profile database.
+ * The saved local contrast enhancement value should be applied automatically whenever the specified picture mode,
+ * primary video format and primary video source are selected.
  *
- * The local contrast enhancement value is applied in the PQ module if the current picture mode, primary video
- * format and primary video source match the parameters.
  * The source, format, and picture mode shall be validated against the supported video sources, video formats, and
  * picture modes specified in the PQ capability configuration file for the respective feature.
  *
@@ -3629,12 +3625,11 @@ tvError_t GetMPEGNoiseReductionCaps(int * maxMPEGNoiseReduction, tvContextCaps_t
 /**
  * @brief Sets the MPEG noise reduction value.
  *
- * This function sets the MPEG noise reduction value in the picture profile database for the specific picture mode,
- * primary video format and primary video source. The saved MPEG noise reduction value should be applied automatically whenever the
- * specified picture mode, primary video format and primary video source is selected.
+ * This function sets the MPEG noise reduction value to hardware if the current picture mode, primary video format and
+ * primary video source match the parameters. If successful, the value will be saved in picture profile database.
+ * The saved MPEG noise reduction value should be applied automatically whenever the specified picture mode, primary video format
+ * and primary video source are selected.
  *
- * The MPEG noise reduction value is applied in the PQ module if the current picture mode, primary video format and
- * primary video source match the parameters.
  * The source, format, and picture mode shall be validated against the supported video sources, video formats, and
  * picture modes specified in the PQ capability configuration file for the respective feature.
  *
@@ -3724,12 +3719,11 @@ tvError_t GetDigitalNoiseReductionCaps(int * maxDigitalNoiseReduction, tvContext
 /**
  * @brief Sets the digital noise reduction value.
  *
- * This function sets the digital noise reduction in the picture profile database value for the specified picture mode,
- * primary video format and primary video source. The saved digital noise reduction value should be applied automatically
- * whenever the specified picture mode, primary video format and primary video source are selected.
+ * This function sets the digital noise reduction value to hardware if the current picture mode, primary video format and
+ * primary video source match the parameters. If successful, the value will be saved in picture profile database.
+ * The saved digital noise reduction value should be applied automatically whenever the specified picture mode,
+ * primary video format and primary video source are selected.
  *
- * The digital noise reduction value is applied in the PQ module if the current picture mode, primary video format and
- * primary video source match the parameters.
  * The source, format, and picture mode shall be validated against the supported video sources, video formats, and
  * picture modes specified in the PQ capability configuration file for the respective feature.
  *
@@ -3820,12 +3814,11 @@ tvError_t GetAISuperResolutionCaps(int * maxAISuperResolution, tvContextCaps_t *
 /**
  * @brief Sets the AI super resolution value.
  *
- * This function sets the AI super resolution value in picture profile database for the specific picture mode,
- * primary video format and primary video source. The saved AI super resolution value shall be applied automatically whenever the
- * specified picture mode, primary video format and primary video source is selected.
+ * This function sets the AI super resolution value to hardware if the current picture mode, primary video format and
+ * primary video source match the parameters. If successful, the value will be saved in picture profile database.
+ * The saved AI super resolution value should be applied automatically whenever the specified picture mode, primary video format
+ * and primary video source are selected.
  *
- * The AI super resolution value is applied in the PQ module if the current picture mode, primary video format and
- * primary video source match the parameters.
  * The source, format, and picture mode shall be validated against the supported video sources, video formats, and
  * picture modes specified in the PQ capability configuration file for the respective feature.
  *
@@ -3917,12 +3910,11 @@ tvError_t GetMEMCCaps(int * maxMEMC, tvContextCaps_t ** context_caps);
 /**
  * @brief Sets the MEMC value.
  *
- * This function sets the MEMC value in the picture profile database for the specific picture mode,
- * primary video format and primary video source. The saved MEMC value shall be applied automatically whenever the
- * specified picture mode, primary video format and primary video source is selected.
+ * This function sets the MEMC value to hardware if the current picture mode, primary video format and
+ * primary video source match the parameters. If successful, the value will be saved in picture profile database.
+ * The saved MEMC value should be applied automatically whenever the specified picture mode, primary video format
+ * and primary video source are selected.
  *
- * The MEMC value is applied in the PQ module if the current picture mode, primary video format and
- * primary video source match the parameters.
  * The source, format, and picture mode shall be validated against the supported video sources, video formats, and
  * picture modes specified in the PQ capability configuration file for the respective feature.
  *
@@ -4029,14 +4021,13 @@ tvError_t GetMultiPointWBCaps(int * num_hal_matrix_points, int * rgb_min, int * 
 /**
  * @brief Sets the multi-point white balance red, green and blue values for the whole matrix.
  *
- * This function sets the multi-point white balance values in the picture profile database for the specific picturemode, color temperature,
- * primary video format and primary video source. The matrix values should be applied automatically whenever the
- * specified picture mode, specified primary video format and specified primary video source is selected.
+ * This function sets the multi-point white balance values to hardware if the current picture mode, primary video format
+ * and primary video source match the parameters. If successful, the values will be saved in picture profile database.
+ * The saved matrix values should be applied automatically whenever the specified color temperature, picture mode,
+ * primary video format and primary video source are selected.
  *
  * The source, format, and picture mode shall be validated against the supported video sources, video formats, and
  * picture modes specified in the PQ capability configuration file for the respective feature.
- *
- * The matrix values are applied in the PQ module if the current picture mode, primary video format and primary video source match the parameters.
  *
  * The red, green and blue values are provided for all points in the matrix.
  * The 'r', 'g' and 'b' parameters point to integer arrays which must contain `num_hal_matrix_points` elements as returned by GetMultiPointWBCaps().
@@ -4144,16 +4135,13 @@ tvError_t GetDVCalibrationCaps(tvDVCalibrationSettings_t **min_values, tvDVCalib
 /**
  * @brief Sets the Dolby Vision PQ calibration values.
  *
- * This function sets the Dolby Vision PQ calibration values in the picture profile database for the specified picture mode,
- * primary video format and primary video source.
- * The saved calibration values shall be applied automatically whenever the specified picture mode,
- * primary video format and primary video source are selected.
+ * This function sets the Dolby Vision PQ calibration values to hardware if the current picture mode, primary video format and
+ * primary video source match the parameters. If successful, the value will be saved in picture profile database.
+ * The saved calibration values should be applied automatically whenever the specified picture mode, primary video format and
+ * primary video source are selected.
  *
  * The source, format, and picture mode shall be validated against the supported video sources, video formats, and
  * picture modes specified in the PQ capability configuration file for the respective feature.
- *
- * The calibration values are applied in the PQ module if the current picture mode, primary video format and
- * primary video source match the parameters.
  *
  * If the platform does not support Dolby Vision PQ calibration, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
@@ -4648,15 +4636,13 @@ tvError_t GetBacklightDimmingLevelCaps(int* maxDimmingLevel, tvContextCaps_t** c
 /**
  * @brief Sets the Dimming Level value.
  *
- * This function sets the Dimming Level value for the specific picture mode, primary video format and primary video source.
- * The configured Dimming Level value should be applied automatically whenever the
- * specified picture mode, primary video format and primary video source are selected.
+ * This function sets the Dimming Level value to hardware if the current picture mode, primary video format and
+ * primary video source match the parameters. If successful,the value will be saved in picture profile database.
+ * The saved Dimming Level value should be applied automatically whenever the specified picture mode, primary video format
+ * and primary video source are selected.
  *
  * The source, format, and picture mode shall be validated against the supported video sources, video formats, and
  * picture modes specified in the PQ capability configuration file for the respective feature.
- *
- * The Dimming Level value is applied in the PQ module if the current picture mode, primary video format and
- * primary video source match the parameters.
  *
  * If the platform does not support Dimming Level, then tvERROR_OPERATION_NOT_SUPPORTED is returned.
  *
