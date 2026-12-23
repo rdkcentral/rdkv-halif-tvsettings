@@ -201,7 +201,7 @@ The PQ capability configuration file uses a nested capability structure in which
 }
 ```
 
-For HDR video formats (HDR10, HDR10+ and HLG) on Dolby VS12 platforms, Dolby modes (for example, Dark and Bright) can be used. For these formats, the Dolby modes are configured in the `DolbyVisionMode` section of the capability file, which lists the supported HDR picture modes, HDR video formats and video sources in the same nested structure.
+For HDR video formats (HDR10 and HLG) on Dolby VS12 platforms, Dolby modes (for example, Dark and Bright) can be used. For these formats, the Dolby modes are configured in the `DolbyVisionMode` section of the capability file, which lists the supported HDR picture modes, HDR video formats and video sources in the same nested structure.
 
 ##### Picture Association Table
 | Video Source | Video Format | Picture Mode |
