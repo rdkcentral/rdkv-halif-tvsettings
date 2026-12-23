@@ -175,7 +175,7 @@ If the input source, picture mode and video format have not been set or specifie
 | IP | Repeat as HDMI1 |
 | Composite | Repeat as HDMI1 |
 
-Note: For the Dolby Vision (DV) video format, Dolby modes (for example, Dark and Bright) are now handled as picture modes rather than as a picture property. They are listed as picture mode options in the `PictureMode` section of the PQ capability configuration file and are defined in `tvPQModeIndex_t` (for example, `PQ_MODE_DARK` and `PQ_MODE_BRIGHT`). `tvDolbyMode_t` and the Dolby Vision mode APIs are retained for backward compatibility and will be deprecated.
+Note: For products that expose Dolby Vision (DV) Dark and Bright as picture modes, these options are listed in the `PictureMode` section of the PQ capability configuration file and defined in `tvPQModeIndex_t` (for example, `PQ_MODE_DARK` and `PQ_MODE_BRIGHT`). Such products should use `SetTVPictureMode()` and `GetTVPictureMode()` for these options instead of the Dolby Vision mode APIs. Other products may continue to expose DV modes as picture properties through `DolbyVisionMode`. `tvDolbyMode_t` is retained for backward compatibility and will be deprecated.
 
 The PQ capability configuration file uses a nested capability structure in which each picture mode lists the video formats it supports, and each video format lists the video sources it supports. The option names and index values in the capability file map to the enum values in `tvTypes.h`. The following excerpt from `config/pq_capabilities.json` shows Dark and Bright as picture modes that apply only to Dolby Vision content, alongside a regular picture mode:
 
